@@ -75,6 +75,13 @@ select.ok{border-color:var(--ok);background:#e8f5e9}select.bad{border-color:var(
 .rr .ex{grid-column:1/-1;color:var(--muted);font-style:italic;font-size:.95rem}
 .step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .hint{font-size:.92rem;margin-top:6px;color:var(--bad)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px}
+.hero h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;margin:0 0 10px;color:var(--accent)}
+.hero .kicker{margin:0 0 6px;font-weight:700;color:var(--accent2)}
+.hero .lead{margin:0;font-size:1.05rem}
+.hero-i{margin:0}.hero-i img{display:block;width:100%;border-radius:8px;box-shadow:0 6px 18px rgba(60,30,10,.25);transform:rotate(1.5deg)}
+.hero-i figcaption{font-size:.78rem;color:var(--muted);margin-top:8px;text-align:center}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding:18px}.hero-i{order:-1;max-width:150px;margin:0 auto}}
 .rule{border-left:4px solid var(--accent);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0 14px}
 .text{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:1.08rem;line-height:2}
 .sn{padding:1px 2px;border-radius:4px;color:#8a8f99}
@@ -100,7 +107,7 @@ footer{max-width:980px;margin:10px auto 30px;padding:0 18px;color:var(--muted);f
 <header><h1>⚔️ Ritter, Rösser, Rüstungen</h1><button id="homeBtn" class="hidden" onclick="go('')">← Übersicht</button></header>
 <main><button class="back top hidden" onclick="go('')"><span aria-hidden="true">⬅</span> Zurück zur Übersicht</button><div id="app"></div><button class="back bottom hidden" onclick="go('')"><span aria-hidden="true">⬅</span> Zurück zur Übersicht</button></main>
 <footer>Übungen zur Bildbeschreibung, Klasse 7. Die Seite speichert nichts auf einem Server; dein Fortschritt bleibt nur auf diesem Gerät.<br>
-Bilder: Codex Manesse, UB Heidelberg, Cod. Pal. germ. 848, fol. 184v (Hartmann von Aue), gemeinfrei • Foto: Mark Richmund, Unsplash (Unsplash-Lizenz) • Armor Garniture of George Clifford, The Metropolitan Museum of Art, Open Access, gemeinfrei.</footer>
+Bilder: Codex Manesse, UB Heidelberg, Cod. Pal. germ. 848, fol. 184v (Hartmann von Aue) und fol. 52r (Walther von Klingen), gemeinfrei • Foto: Mark Richmund, Unsplash (Unsplash-Lizenz) • Armor Garniture of George Clifford, The Metropolitan Museum of Art, Open Access, gemeinfrei.</footer>
 <script>
 const LS={get(k){try{return JSON.parse(localStorage.getItem('rrr_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('rrr_'+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s);
@@ -173,7 +180,7 @@ function render(){const h=location.hash.slice(1);$('#homeBtn').classList.toggle(
  renderHome();}
 
 function renderHome(){const n=STATIONS.filter(s=>done(s.id)).length;
- $('#app').innerHTML=`<h2>Übungen zur Bildbeschreibung</h2><p class="lead">Übe die Fachbegriffe, das Zustandspassiv und gute Formulierungen. Für jede geschaffte Station bekommst du ein Siegel.</p>
+ $('#app').innerHTML=`<section class="hero"><div class="hero-t"><p class="kicker">Deutsch · Klasse 7</p><h2>Übungen zur Bildbeschreibung</h2><p class="lead">Übe die Fachbegriffe, das Zustandspassiv und gute Formulierungen. Für jede geschaffte Station bekommst du ein Siegel.</p></div><figure class="hero-i"><img src="img/turnier.jpg" alt="Turnierszene aus dem Codex Manesse: zwei Ritter stoßen mit Lanzen zusammen, oben schauen Hofdamen zu"><figcaption>Walther von Klingen beim Turnier, Codex Manesse, um 1300</figcaption></figure></section>
  <div class="progress">${n} von ${STATIONS.length} Siegeln gesammelt${n===STATIONS.length?' 🎉 Du bist bereit für die Klassenarbeit!':''}<div class="bar"><i style="width:${n/STATIONS.length*100}%"></i></div></div>
  <div class="grid">${STATIONS.map(s=>`<div class="card ${done(s.id)?'done':''}" onclick="go('${s.id}')"><div class="seal">${s.seal}</div><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('')}</div>`;}
 
