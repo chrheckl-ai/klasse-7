@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritter, Rösser, Rüstungen: Übungen zur Bildbeschreibung</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--bg:#faf7f2;--card:#fff;--line:#e3ddd2;--accent:#8a1c2b;--accent2:#1f5f8b;--ok:#2e7d32;--bad:#c62828;--gold:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--accent);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+header h1{font-size:1.1rem;margin:0;font-weight:700;flex:1}
+header button{background:#fff;color:var(--accent);border:0;border-radius:10px;padding:10px 16px;font-size:1.05rem;font-weight:800;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:18px}
+h2{font-size:1.35rem;margin:.2em 0 .4em}
+p.lead{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:transform .1s,box-shadow .1s;display:flex;gap:14px;align-items:center}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.card .seal{flex:0 0 54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;border:3px solid var(--line);background:#f3efe8;filter:grayscale(1);opacity:.55}
+.card.done .seal{filter:none;opacity:1;border-color:var(--gold);background:#fff6d8}
+.card h3{margin:0 0 2px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.92rem}
+.progress{margin:6px 0 18px;font-weight:600}
+.bar{height:10px;background:#e9e3d8;border-radius:6px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.task{font-weight:600;margin:0 0 8px}
+.stage{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:20px;border:2px solid var(--accent);color:var(--accent);margin-left:6px}
+.stage.t{border-color:var(--accent2);color:var(--accent2)}
+.lab-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.lab-wrap{grid-template-columns:1fr}}
+.pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#eee}
+.pic img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.45);padding:0}
+.mk.l{border-radius:6px;background:var(--accent2)}
+.mk.sel{outline:4px solid #ffd54f;outline-offset:1px}
+.mk.filled{background:#fff;color:var(--ink);border-color:var(--accent)}.mk.l.filled{border-color:var(--accent2)}
+.mk.ok{background:var(--ok)!important;color:#fff!important;border-color:#fff!important}
+.mk.bad{background:var(--bad)!important;color:#fff!important;border-color:#fff!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:20px;padding:6px 12px;font-size:.98rem;cursor:pointer}
+.chip.sel{background:#ffd54f;border-color:#b28900}
+.chip.used{opacity:.35}
+.legend{list-style:none;padding:0;margin:0}
+.legend li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid #f0ebe2;cursor:pointer}
+.legend .k{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.legend .k.l{border-radius:6px;background:var(--accent2)}
+.legend .w{color:var(--muted)}.legend .w.set{color:var(--ink);font-weight:600}
+.legend li.ok .w{color:var(--ok)}.legend li.bad .w{color:var(--bad)}
+.legend li.sel{background:#fff8dc}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:1rem;cursor:pointer;font-weight:600}
+.back{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;background:#fff;color:var(--accent);border:3px solid var(--accent);border-radius:14px;padding:14px 18px;font-size:1.15rem;font-weight:800;cursor:pointer;margin:0 0 16px}
+.back:hover,.back:focus-visible{background:var(--accent);color:#fff;outline:none}
+.back.bottom{margin:22px 0 8px}
+@media(min-width:700px){.back{width:auto;justify-content:flex-start}}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#e8f5e9;color:#1b5e20}.msg.bad{display:block;background:#ffebee;color:#8e1b1b}.msg.info{display:block;background:#e8f0f8;color:#173f5f}
+.q{border-top:1px solid #f0ebe2;padding:12px 0}
+.q:first-of-type{border-top:0}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:#e8f5e9}.opt.bad{border-color:var(--bad);background:#ffebee}
+.why{font-size:.92rem;margin-top:6px;color:#173f5f;display:none}
+select{font-size:1rem;padding:4px 6px;border-radius:8px;border:2px solid var(--line);background:#fff}
+select.ok{border-color:var(--ok);background:#e8f5e9}select.bad{border-color:var(--bad);background:#ffebee}
+.rule{border-left:4px solid var(--accent);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0 14px}
+.text{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:1.08rem;line-height:2}
+.weak{background:#fff3c4;border-bottom:2px dashed #b28900;cursor:pointer;padding:1px 3px;border-radius:4px}
+.weak.done{background:#e8f5e9;border-bottom:2px solid var(--ok)}
+.weak.act{outline:3px solid #ffd54f}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600}
+.tab.on{border-color:var(--accent);color:var(--accent)}
+.tab.done::after{content:" ✓";color:var(--ok)}
+footer{max-width:980px;margin:10px auto 30px;padding:0 18px;color:var(--muted);font-size:.82rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>⚔️ Ritter, Rösser, Rüstungen</h1><button id="homeBtn" class="hidden" onclick="go('')">← Übersicht</button></header>
+<main><button class="back top hidden" onclick="go('')"><span aria-hidden="true">⬅</span> Zurück zur Übersicht</button><div id="app"></div><button class="back bottom hidden" onclick="go('')"><span aria-hidden="true">⬅</span> Zurück zur Übersicht</button></main>
+<footer>Übungen zur Bildbeschreibung, Klasse 7. Die Seite speichert nichts auf einem Server; dein Fortschritt bleibt nur auf diesem Gerät.<br>
+Bilder: Codex Manesse, UB Heidelberg, Cod. Pal. germ. 848, fol. 184v (Hartmann von Aue), gemeinfrei • Foto: Mark Richmund, Unsplash (Unsplash-Lizenz) • Armor Garniture of George Clifford, The Metropolitan Museum of Art, Open Access, gemeinfrei.</footer>
+<script>
+const LS={get(k){try{return JSON.parse(localStorage.getItem('rrr_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('rrr_'+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Daten ---------- */
+const LABEL={
+ hartmann:{title:'Hartmann von Aue',img:'img/hartmann.jpg',w:991,h:1463,seal:'🦅',
+  intro:'Buchmalerei aus dem Codex Manesse, um 1300.',
+  stages:[
+   {name:'Durchgang 1: die Basics',cls:'',items:[['1','der Helm',445,690],['2','der Schild',585,760],['3','die Fahne',240,280],['4','die Lanze',212,400],['5','die Pferdedecke',760,1110],['6','der Zügel',260,920],['7','der Schweif',865,1145],['8','der Rahmen',52,520]]},
+   {name:'Durchgang 2: die Details',cls:'t',items:[['A','die Helmzier',430,520],['B','die Kettenrüstung',413,1000],['C','der Sporn',364,1098],['D','das Wappentier',690,1040],['E','das Zaumzeug',200,835],['F','der Huf',180,1270],['G','die Ranke',655,690],['H','die Überschrift',430,45]]}]},
+ pferd:{title:'Ein Pferd beim Turnier',img:'img/pferd.jpg',w:1350,h:1050,seal:'🐎',
+  intro:'Hier siehst du Teile, die auf dem Hartmann-Bild verdeckt sind.',
+  stages:[{name:'Beschrifte das Pferd',cls:'',items:[['1','die Mähne',1020,200],['2','der Sattel',767,423],['3','der Steigbügel',690,650],['4','der Zügel',830,240],['5','der Schweif',220,800],['6','der Huf',510,950],['7','das Zaumzeug',1100,330],['8','der Sattelbogen',743,283]]}]},
+ ruestung:{title:'Die Rüstung von George Clifford',img:'img/ruestung.jpg',w:939,h:1200,seal:'🛡️',
+  intro:'Eine Plattenrüstung aus England, um 1586.',
+  stages:[
+   {name:'Durchgang 1: die Basics',cls:'',items:[['1','der Helm',455,100],['2','die Plattenrüstung',490,380],['3','die Beinschiene',410,880],['4','der Sporn',512,962]]},
+   {name:'Durchgang 2: die Details',cls:'t',items:[['A','das Visier',545,190],['B','das Schulterstück',360,340],['C','die Armschiene',340,500],['D','der Panzerhandschuh',360,590]]}]}
+};
+const STATIONS=[
+ {id:'hartmann',t:'Station 1: Hartmann beschriften',d:'16 Begriffe in zwei Durchgängen',seal:'🦅'},
+ {id:'pferd',t:'Station 2: Das Pferd',d:'Sattel, Steigbügel, Mähne und mehr',seal:'🐎'},
+ {id:'ruestung',t:'Station 3: Die Rüstung',d:'Von Helm bis Panzerhandschuh',seal:'🛡️'},
+ {id:'passiv',t:'Station 4: Zustandspassiv',d:'Vorher und nachher, Lückensätze, Stilfragen',seal:'🏰'},
+ {id:'text',t:'Station 5: Textwerkstatt',d:'Einen Schülertext genauer und besser formulieren',seal:'✒️'}];
+
+const PASSIV={
+ vorher:{name:'Vorher und nachher',intro:'Am Abend vorher wird das Turnier vorbereitet. <b>Am Morgen ist alles fertig.</b> Wähle den Satz, der beschreibt, wie es jetzt ist.',
+  qs:[['Die Fahnen werden an den Türmen aufgehängt.',['Die Fahnen sind an den Türmen aufgehängt.','Die Fahnen haben an den Türmen aufgehängt.','Die Fahnen werden an den Türmen aufgehängt sein.'],'Zustandspassiv: <i>sein</i> + Partizip II.'],
+   ['Der Turnierplatz wird mit Sand bedeckt.',['Der Turnierplatz ist mit Sand bedeckt.','Der Turnierplatz hat Sand bedeckt.','Der Turnierplatz bedeckt mit Sand.'],'Das Ergebnis zählt: Der Platz <i>ist</i> bedeckt.'],
+   ['Die Pferde werden gesattelt.',['Die Pferde sind gesattelt.','Die Pferde wurden gesattelt.','Die Pferde satteln.'],'<i>wurden gesattelt</i> ist Vorgangspassiv in der Vergangenheit, kein Zustand.'],
+   ['Die Rüstungen werden poliert.',['Die Rüstungen sind poliert.','Die Rüstungen haben poliert.','Die Rüstungen werden poliert.'],'Nur <i>sein</i> + Partizip II beschreibt den fertigen Zustand.'],
+   ['Die Tribüne wird mit bunten Tüchern geschmückt.',['Die Tribüne ist mit bunten Tüchern geschmückt.','Die Tribüne schmückt bunte Tücher.','Die Tribüne ist mit bunten Tüchern geschmückt worden.'],'<i>ist … geschmückt worden</i> ist Vorgangspassiv im Perfekt.']]},
+ luecken:{name:'Zustandspassiv am Bild',intro:'Ergänze das passende Partizip. Denk an das Hartmann-Bild.',
+  opts:['dargestellt','bedeckt','gehüllt','verziert','gerichtet','erhoben','geschrieben','umgeben','bemalt'],
+  qs:[['In der Bildmitte ist ein Ritter auf einem Pferd','dargestellt','.'],['Der Kopf des Ritters ist von einem grauen Helm','bedeckt','.'],['Das Pferd ist fast ganz in eine blaue Decke','gehüllt','.'],['Die Decke ist mit weißen Adlerköpfen','verziert','.'],['Der Kopf des Pferdes ist nach links','gerichtet','.'],['Die Vorderbeine des Pferdes sind zum Sprung','erhoben','.'],['Über dem Bild ist der Name des Dichters in roter Schrift','geschrieben','.'],['Das ganze Bild ist von einem Rahmen','umgeben','.'],['Der Hintergrund ist nicht','bemalt',', man sieht das helle Pergament.']]},
+ stil:{name:'Aktiv oder Zustandspassiv?',intro:'Welcher Satz passt besser in eine Bildbeschreibung?',
+  rule:'<b>Faustregel:</b> Eine Figur tut etwas → <b>Aktiv</b>. Der Maler hat etwas gestaltet oder etwas befindet sich in einem Zustand → <b>Zustandspassiv</b>.',
+  qs:[[['Der Ritter hält die Lanze in der rechten Hand.','Die Lanze wird vom Ritter in der rechten Hand gehalten.'],0,'Der Ritter tut etwas, also Aktiv.'],
+   [['Man sieht auf dem Schild drei Adlerköpfe.','Auf dem Schild sind drei Adlerköpfe abgebildet.'],1,'Der Maler hat etwas gestaltet: Zustandspassiv statt „man sieht“.'],
+   [['Nach links wird von dem Pferd galoppiert.','Das Pferd galoppiert nach links.'],1,'Das Pferd tut etwas, also Aktiv.'],
+   [['Der Maler hat die Beine des Pferdes rosa angemalt.','Die Beine des Pferdes sind rosa gemalt.'],1,'Wer gemalt hat, ist unwichtig: Zustandspassiv.'],
+   [['Die Fahne wird vom Ritter über den Kopf gehoben.','Die Fahne weht über dem Kopf des Ritters.'],1,'Hier „tut“ die Fahne etwas: Aktiv mit treffendem Verb.']]}};
+
+const TEXT=[
+ ['Man sieht einen Ritter auf einem Pferd.',['In der Bildmitte ist ein Ritter auf einem Pferd dargestellt.','Da ist ein Ritter auf einem Pferd.','Man kann einen Ritter auf einem Pferd sehen.'],'Ortsangabe und Zustandspassiv statt „man sieht“.'],
+ ['Der Ritter hat einen grauen Helm auf.',['Der Ritter trägt einen grauen Helm.','Ein grauer Helm wird vom Ritter getragen.','Der Ritter hatte einen grauen Helm auf.'],'Treffendes Verb „tragen“ statt „hat … auf“. Der Ritter handelt, also Aktiv. Und: immer Präsens.'],
+ ['Oben auf dem Helm ist so ein Ding mit einem Vogel.',['Auf dem Helm sitzt eine Helmzier in Form eines Adlerkopfes.','Oben auf dem Helm ist ein Vogelding.','Auf dem Helm ist irgendwas mit einem Vogel.'],'Fachbegriff statt „so ein Ding“.'],
+ ['Die Fahne ist blau.',['Die königsblaue Fahne ist mit drei weißen Adlerköpfen verziert.','Die Fahne ist sehr blau.','Die Fahne ist blau und hat Köpfe drauf.'],'Genaues Farbwort und eine Einzelheit machen den Satz genauer.'],
+ ['Das Pferd hat eine Decke, die voll cool aussieht.',['Das Pferd ist in eine blaue Decke mit weißen Adlerköpfen gehüllt.','Das Pferd hat eine coole blaue Decke.','Die Decke vom Pferd ist echt schön.'],'Keine Wertung wie „cool“ im Hauptteil. Lieber genau beschreiben.'],
+ ['Man sieht auch, dass das Pferd rosa Beine hat.',['Die Beine des Pferdes sind rosa gemalt.','Auch sieht man rosa Beine bei dem Pferd.','Das Pferd hatte rosa Beine.'],'Zustandspassiv statt „man sieht“, und kürzer.'],
+ ['Rechts ist eine Pflanze.',['In der rechten Bildhälfte wächst eine grüne Ranke mit roten Blüten.','Rechts ist eine grüne Pflanze.','Rechts wuchs eine Pflanze.'],'Genaue Ortsangabe, Fachbegriff „Ranke“ und treffendes Verb „wachsen“.'],
+ ['Um das Bild ist ein Rand.',['Das Bild ist von einem Rahmen aus blauen, goldenen und roten Streifen umgeben.','Um das Bild herum ist so ein bunter Rand.','Das Bild wird von einem Rahmen umgeben.'],'Fachbegriff „Rahmen“, Farben und Zustandspassiv.'],
+ ['Das Bild ist schön.',['Insgesamt wirkt das Bild prächtig, weil die kräftigen Farben und das Gold leuchten.','Ich finde das Bild schön.','Das Bild ist echt schön und bunt.'],'Im Schluss: Wirkung nennen und mit Einzelheiten begründen.']];
+
+/* ---------- Fortschritt ---------- */
+const done=id=>!!(LS.get('done')||{})[id];
+function markDone(id){const d=LS.get('done')||{};d[id]=1;LS.set('done',d)}
+
+/* ---------- Router ---------- */
+function go(h){location.hash=h}
+window.addEventListener('hashchange',render);
+function render(){const h=location.hash.slice(1);$('#homeBtn').classList.toggle('hidden',!h);document.querySelectorAll('.back').forEach(b=>b.classList.toggle('hidden',!h));
+ window.scrollTo(0,0);
+ if(LABEL[h])return renderLabel(h);
+ if(h==='passiv')return renderPassiv();
+ if(h==='text')return renderText();
+ renderHome();}
+
+function renderHome(){const n=STATIONS.filter(s=>done(s.id)).length;
+ $('#app').innerHTML=`<h2>Übungen zur Bildbeschreibung</h2><p class="lead">Übe die Fachbegriffe, das Zustandspassiv und gute Formulierungen. Für jede geschaffte Station bekommst du ein Siegel.</p>
+ <div class="progress">${n} von ${STATIONS.length} Siegeln gesammelt${n===STATIONS.length?' 🎉 Du bist bereit für die Klassenarbeit!':''}<div class="bar"><i style="width:${n/STATIONS.length*100}%"></i></div></div>
+ <div class="grid">${STATIONS.map(s=>`<div class="card ${done(s.id)?'done':''}" onclick="go('${s.id}')"><div class="seal">${s.seal}</div><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('')}</div>`;}
+
+/* ---------- Beschriften ---------- */
+function renderLabel(id){const L=LABEL[id];let st=0;let assign={};let selMk=null,selChip=null;
+ function draw(){const S=L.stages[st];const all=L.stages.slice(0,st+1).flatMap(s=>s.items);
+  $('#app').innerHTML=`<h2>${L.title}</h2><p class="lead">${L.intro}</p>
+  <div class="panel"><p class="task">${S.name}${L.stages.length>1?`<span class="stage ${S.cls}">${st+1} von ${L.stages.length}</span>`:''}</p>
+  <p style="margin:0 0 6px">Tippe auf eine Markierung im Bild und dann auf den passenden Begriff. Oder umgekehrt.</p>
+  <div class="chips" id="chips"></div>
+  <div class="lab-wrap"><div class="pic" id="pic"><img src="${L.img}" alt="${L.title}"></div>
+  <div><ul class="legend" id="legend"></ul>
+  <div class="btns"><button class="btn" id="check">Prüfen</button><button class="btn sec" id="reset">Neu starten</button></div>
+  <div class="msg" id="msg"></div></div></div></div>`;
+  const pic=$('#pic');
+  // earlier stages shown as solved
+  all.forEach(([k,w,x,y])=>{const cur=S.items.some(i=>i[0]===k);const b=document.createElement('button');b.className='mk'+(isNaN(k)?' l':'')+(cur?'':' ok');b.textContent=k;b.style.left=(x/L.w*100)+'%';b.style.top=(y/L.h*100)+'%';b.dataset.k=k;b.setAttribute('aria-label','Markierung '+k);if(cur)b.onclick=()=>pickMk(k);pic.appendChild(b)});
+  const chips=$('#chips');shuffle(S.items.map(i=>i[1])).forEach(w=>{const c=document.createElement('button');c.className='chip';c.textContent=w;c.dataset.w=w;c.onclick=()=>pickChip(w);chips.appendChild(c)});
+  $('#check').onclick=check;$('#reset').onclick=()=>{st=0;assign={};draw()};
+  upd();}
+ function pickMk(k){selMk=k;if(selChip){assign[k]=selChip;selChip=null;selMk=null}upd()}
+ function pickChip(w){for(const k in assign)if(assign[k]===w)delete assign[k];if(selMk){assign[selMk]=w;selMk=null}else selChip=(selChip===w?null:w);upd()}
+ function upd(){const S=L.stages[st];
+  document.querySelectorAll('.mk').forEach(b=>{const k=b.dataset.k;if(!S.items.some(i=>i[0]===k))return;b.classList.remove('ok','bad');b.classList.toggle('sel',selMk===k);b.classList.toggle('filled',!!assign[k])});
+  document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('sel',selChip===c.dataset.w);c.classList.toggle('used',Object.values(assign).includes(c.dataset.w))});
+  $('#legend').innerHTML=S.items.map(([k])=>`<li data-k="${k}" class="${selMk===k?'sel':''}"><span class="k ${isNaN(k)?'l':''}">${k}</span><span class="w ${assign[k]?'set':''}">${assign[k]||'…'}</span></li>`).join('');
+  document.querySelectorAll('#legend li').forEach(li=>li.onclick=()=>pickMk(li.dataset.k));
+  $('#msg').className='msg';}
+ function check(){const S=L.stages[st];let ok=0;
+  S.items.forEach(([k,w])=>{const good=assign[k]===w;if(good)ok++;const b=document.querySelector(`.mk[data-k="${k}"]`);b.classList.add(good?'ok':'bad');const li=document.querySelector(`#legend li[data-k="${k}"]`);li.classList.add(good?'ok':'bad');if(!good&&assign[k])delete assign[k]});
+  const m=$('#msg');
+  if(ok===S.items.length){if(st<L.stages.length-1){m.className='msg ok';m.innerHTML=`Alles richtig! Weiter mit ${L.stages[st+1].name}. <button class="btn" style="margin-left:8px" id="next">Weiter</button>`;$('#next').onclick=()=>{st++;assign={};draw()}}
+   else{markDone(id);m.className='msg ok';m.innerHTML=`Super, alles richtig! Du hast das Siegel ${L.seal} verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}}
+  else{m.className='msg bad';m.textContent=`${ok} von ${S.items.length} richtig. Die roten Markierungen sind wieder frei. Versuche es noch einmal!`;
+   setTimeout(()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('used',Object.values(assign).includes(c.dataset.w)))},0)}}
+ draw();}
+
+/* ---------- Zustandspassiv ---------- */
+function renderPassiv(){let tab='vorher';const state=LS.get('passiv')||{};
+ function draw(){const P=PASSIV[tab];let body='';
+  if(tab==='vorher'||tab==='stil'){
+   body=P.qs.map((q,i)=>{const opts=tab==='vorher'?shuffle(q[1].map((o,j)=>[o,j===0])):q[0].map((o,j)=>[o,j===q[1]]);
+    return `<div class="q" data-i="${i}">${tab==='vorher'?`<div><b>Am Abend:</b> ${q[0]}</div><div style="margin-top:4px"><b>Am Morgen:</b></div>`:`<div><b>${String.fromCharCode(65+i)})</b></div>`}
+    <div class="opts">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="why">${tab==='vorher'?q[2]:q[2]}</div></div>`}).join('');}
+  else{body=P.qs.map((q,i)=>`<div class="q">${i+1}. ${q[0]} <select data-a="${q[1]}"><option value="">…</option>${P.opts.map(o=>`<option>${o}</option>`).join('')}</select>${q[2]}</div>`).join('')+`<div class="btns"><button class="btn" id="chk">Prüfen</button></div>`}
+  $('#app').innerHTML=`<h2>Zustandspassiv</h2><p class="lead">Löse alle drei Teile, dann bekommst du das Siegel 🏰.</p>
+  <div class="tabs">${Object.entries(PASSIV).map(([k,v])=>`<button class="tab ${k===tab?'on':''} ${state[k]?'done':''}" data-t="${k}">${v.name}</button>`).join('')}</div>
+  <div class="panel"><p class="task">${P.name}</p><p style="margin-top:0">${P.intro}</p>${P.rule?`<div class="rule">${P.rule}</div>`:''}${body}<div class="msg" id="msg"></div></div>`;
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;draw()});
+  if(tab!=='luecken'){let answered=0,first=0;const total=P.qs.length;
+   document.querySelectorAll('.q').forEach(q=>{let tried=false;q.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(q.dataset.solved)return;
+     if(o.dataset.c==='1'){o.classList.add('ok');q.dataset.solved=1;q.querySelector('.why').style.display='block';answered++;if(!tried)first++;
+       if(answered===total)finish(`${first} von ${total} beim ersten Versuch richtig.`)}
+     else{o.classList.add('bad');tried=true;q.querySelector('.why').style.display='block'}})})}
+  else{$('#chk').onclick=()=>{let ok=0;document.querySelectorAll('select').forEach(s=>{const g=s.value===s.dataset.a;s.className=g?'ok':(s.value?'bad':'');if(g)ok++});
+   if(ok===P.qs.length)finish('Alle Partizipien stimmen.');else{const m=$('#msg');m.className='msg bad';m.textContent=`${ok} von ${P.qs.length} richtig. Ändere die rot markierten Lücken.`}}}}
+ function finish(t){state[tab]=1;LS.set('passiv',state);const all=Object.keys(PASSIV).every(k=>state[k]);if(all)markDone('passiv');
+  const m=$('#msg');m.className='msg ok';const nextK=Object.keys(PASSIV).find(k=>!state[k]);
+  m.innerHTML=`Geschafft! ${t} ${all?'Du hast das Siegel 🏰 verdient. <button class="btn" style="margin-left:8px" onclick="go(\'\')">Zur Übersicht</button>':`<button class="btn" style="margin-left:8px" id="nx">Nächster Teil</button>`}`;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('done',!!state[t.dataset.t]));
+  if(!all)$('#nx').onclick=()=>{tab=nextK;draw()}}
+ draw();}
+
+/* ---------- Textwerkstatt ---------- */
+function renderText(){const solved={};let act=null;let first=0;const tried={};
+ function draw(){$('#app').innerHTML=`<h2>Textwerkstatt</h2><p class="lead">Ein Schüler hat das Hartmann-Bild beschrieben. Inhaltlich stimmt fast alles, aber die Formulierungen sind ungenau. Tippe auf eine gelb markierte Stelle und wähle die beste Verbesserung.</p>
+  <div class="text" id="txt">${TEXT.map((t,i)=>`<span class="weak ${solved[i]?'done':''} ${act===i?'act':''}" data-i="${i}">${solved[i]?t[1][0]:t[0]}</span>`).join(' ')}</div>
+  <div class="panel" id="box" style="margin-top:14px">${act===null?'<p style="margin:0">Wähle eine gelb markierte Stelle.</p>':''}</div>
+  <div class="msg" id="msg"></div>`;
+  document.querySelectorAll('.weak').forEach(w=>w.onclick=()=>{const i=+w.dataset.i;if(solved[i])return;act=i;draw();showBox(i)});
+  const n=Object.keys(solved).length;if(n===TEXT.length){markDone('text');const m=$('#msg');m.className='msg ok';m.innerHTML=`Der Text ist jetzt genau und sachlich. ${first} von ${TEXT.length} Stellen hast du beim ersten Versuch verbessert. Du hast das Siegel ✒️ verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}}
+ function showBox(i){const t=TEXT[i];const opts=shuffle(t[1].map((o,j)=>[o,j===0]));
+  $('#box').innerHTML=`<p class="task">Wie lautet der Satz besser?</p><p style="margin-top:0;color:var(--muted)">„${t[0]}“</p><div class="opts">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="why">${t[2]}</div>`;
+  document.querySelectorAll('#box .opt').forEach(o=>o.onclick=()=>{if(o.dataset.c==='1'){o.classList.add('ok');$('#box .why').style.display='block';if(!tried[i])first++;solved[i]=1;setTimeout(()=>{act=null;draw();if(Object.keys(solved).length<TEXT.length){$('#box').innerHTML=`<p style="margin:0"><b>Richtig!</b> ${t[2]}</p>`}},900)}else{o.classList.add('bad');tried[i]=1;$('#box .why').style.display='block'}})}
+ draw();}
+render();
+</script>
+</body>
+</html>
