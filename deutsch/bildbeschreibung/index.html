@@ -64,6 +64,17 @@ p.lead{color:var(--muted);margin-top:0}
 .why{font-size:.92rem;margin-top:6px;color:#173f5f;display:none}
 select{font-size:1rem;padding:4px 6px;border-radius:8px;border:2px solid var(--line);background:#fff}
 select.ok{border-color:var(--ok);background:#e8f5e9}select.bad{border-color:var(--bad);background:#ffebee}
+.pic.lead{overflow:visible;background:#fff;padding:8px 46px}
+.pic.lead.tb{padding:46px}
+.pic.lead img{border-radius:6px}
+.pic.lead svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pic.lead .mk{z-index:2}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.rr:first-of-type{margin-top:6px}
+.rr .to{white-space:nowrap;font-weight:700;color:var(--accent)}
+.rr .ex{grid-column:1/-1;color:var(--muted);font-style:italic;font-size:.95rem}
+.step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.hint{font-size:.92rem;margin-top:6px;color:var(--bad)}
 .rule{border-left:4px solid var(--accent);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0 14px}
 .text{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:1.08rem;line-height:2}
 .weak{background:#fff3c4;border-bottom:2px dashed #b28900;cursor:pointer;padding:1px 3px;border-radius:4px}
@@ -94,10 +105,10 @@ const LABEL={
   stages:[
    {name:'Durchgang 1: die Basics',cls:'',items:[['1','der Helm',445,690],['2','der Schild',585,760],['3','die Fahne',240,280],['4','die Lanze',212,400],['5','die Pferdedecke',760,1110],['6','der Zügel',260,920],['7','der Schweif',865,1145],['8','der Rahmen',52,520]]},
    {name:'Durchgang 2: die Details',cls:'t',items:[['A','die Helmzier',430,520],['B','die Kettenrüstung',413,1000],['C','der Sporn',364,1098],['D','das Wappentier',690,1040],['E','das Zaumzeug',200,835],['F','der Huf',180,1270],['G','die Ranke',655,690],['H','die Überschrift',430,45]]}]},
- pferd:{title:'Ein Pferd beim Turnier',img:'img/pferd.jpg',w:1350,h:1050,seal:'🐎',
+ pferd:{title:'Ein Pferd beim Turnier',img:'img/pferd.jpg',w:1350,h:1050,seal:'🐎',lead:1,
   intro:'Hier siehst du Teile, die auf dem Hartmann-Bild verdeckt sind.',
-  stages:[{name:'Beschrifte das Pferd',cls:'',items:[['1','die Mähne',1020,200],['2','der Sattel',767,423],['3','der Steigbügel',690,650],['4','der Zügel',830,240],['5','der Schweif',220,800],['6','der Huf',510,950],['7','das Zaumzeug',1100,330],['8','der Sattelbogen',743,283]]}]},
- ruestung:{title:'Die Rüstung von George Clifford',img:'img/ruestung.jpg',w:939,h:1200,seal:'🛡️',
+  stages:[{name:'Beschrifte das Pferd',cls:'',items:[['1','die Mähne',1020,200,'t'],['2','der Sattel',767,423,'r'],['3','der Steigbügel',690,650,'b'],['4','der Zügel',830,240,'t'],['5','der Schweif',220,800,'l'],['6','der Huf',510,950,'b'],['7','das Zaumzeug',1100,330,'r'],['8','der Sattelbogen',743,283,'t']]}]},
+ ruestung:{title:'Die Rüstung von George Clifford',img:'img/ruestung.jpg',w:939,h:1200,seal:'🛡️',lead:1,
   intro:'Eine Plattenrüstung aus England, um 1586.',
   stages:[
    {name:'Durchgang 1: die Basics',cls:'',items:[['1','der Helm',455,100],['2','die Plattenrüstung',490,380],['3','die Beinschiene',410,880],['4','der Sporn',512,962]]},
@@ -121,7 +132,7 @@ const PASSIV={
   opts:['dargestellt','bedeckt','gehüllt','verziert','gerichtet','erhoben','geschrieben','umgeben','bemalt'],
   qs:[['In der Bildmitte ist ein Ritter auf einem Pferd','dargestellt','.'],['Der Kopf des Ritters ist von einem grauen Helm','bedeckt','.'],['Das Pferd ist fast ganz in eine blaue Decke','gehüllt','.'],['Die Decke ist mit weißen Adlerköpfen','verziert','.'],['Der Kopf des Pferdes ist nach links','gerichtet','.'],['Die Vorderbeine des Pferdes sind zum Sprung','erhoben','.'],['Über dem Bild ist der Name des Dichters in roter Schrift','geschrieben','.'],['Das ganze Bild ist von einem Rahmen','umgeben','.'],['Der Hintergrund ist nicht','bemalt',', man sieht das helle Pergament.']]},
  stil:{name:'Aktiv oder Zustandspassiv?',intro:'Welcher Satz passt besser in eine Bildbeschreibung?',
-  rule:'<b>Faustregel:</b> Eine Figur tut etwas → <b>Aktiv</b>. Der Maler hat etwas gestaltet oder etwas befindet sich in einem Zustand → <b>Zustandspassiv</b>.',
+  rule:'<b>Faustregel</b><div class="rr"><span>Eine Figur tut etwas.</span><span class="to">→ Aktiv</span><span class="ex">Beispiel: Der Ritter reitet in den Kampf.</span></div><div class="rr"><span>Der Maler hat etwas gestaltet oder etwas befindet sich in einem Zustand.</span><span class="to">→ Zustandspassiv</span><span class="ex">Beispiel: Die Pferdedecke ist mit Adlerköpfen verziert.</span></div>',
   qs:[[['Der Ritter hält die Lanze in der rechten Hand.','Die Lanze wird vom Ritter in der rechten Hand gehalten.'],0,'Der Ritter tut etwas, also Aktiv.'],
    [['Man sieht auf dem Schild drei Adlerköpfe.','Auf dem Schild sind drei Adlerköpfe abgebildet.'],1,'Der Maler hat etwas gestaltet: Zustandspassiv statt „man sieht“.'],
    [['Nach links wird von dem Pferd galoppiert.','Das Pferd galoppiert nach links.'],1,'Das Pferd tut etwas, also Aktiv.'],
@@ -129,15 +140,15 @@ const PASSIV={
    [['Die Fahne wird vom Ritter über den Kopf gehoben.','Die Fahne weht über dem Kopf des Ritters.'],1,'Hier „tut“ die Fahne etwas: Aktiv mit treffendem Verb.']]}};
 
 const TEXT=[
- ['Man sieht einen Ritter auf einem Pferd.',['In der Bildmitte ist ein Ritter auf einem Pferd dargestellt.','Da ist ein Ritter auf einem Pferd.','Man kann einen Ritter auf einem Pferd sehen.'],'Ortsangabe und Zustandspassiv statt „man sieht“.'],
- ['Der Ritter hat einen grauen Helm auf.',['Der Ritter trägt einen grauen Helm.','Ein grauer Helm wird vom Ritter getragen.','Der Ritter hatte einen grauen Helm auf.'],'Treffendes Verb „tragen“ statt „hat … auf“. Der Ritter handelt, also Aktiv. Und: immer Präsens.'],
- ['Oben auf dem Helm ist so ein Ding mit einem Vogel.',['Auf dem Helm sitzt eine Helmzier in Form eines Adlerkopfes.','Oben auf dem Helm ist ein Vogelding.','Auf dem Helm ist irgendwas mit einem Vogel.'],'Fachbegriff statt „so ein Ding“.'],
- ['Die Fahne ist blau.',['Die königsblaue Fahne ist mit drei weißen Adlerköpfen verziert.','Die Fahne ist sehr blau.','Die Fahne ist blau und hat Köpfe drauf.'],'Genaues Farbwort und eine Einzelheit machen den Satz genauer.'],
- ['Das Pferd hat eine Decke, die voll cool aussieht.',['Das Pferd ist in eine blaue Decke mit weißen Adlerköpfen gehüllt.','Das Pferd hat eine coole blaue Decke.','Die Decke vom Pferd ist echt schön.'],'Keine Wertung wie „cool“ im Hauptteil. Lieber genau beschreiben.'],
- ['Man sieht auch, dass das Pferd rosa Beine hat.',['Die Beine des Pferdes sind rosa gemalt.','Auch sieht man rosa Beine bei dem Pferd.','Das Pferd hatte rosa Beine.'],'Zustandspassiv statt „man sieht“, und kürzer.'],
- ['Rechts ist eine Pflanze.',['In der rechten Bildhälfte wächst eine grüne Ranke mit roten Blüten.','Rechts ist eine grüne Pflanze.','Rechts wuchs eine Pflanze.'],'Genaue Ortsangabe, Fachbegriff „Ranke“ und treffendes Verb „wachsen“.'],
- ['Um das Bild ist ein Rand.',['Das Bild ist von einem Rahmen aus blauen, goldenen und roten Streifen umgeben.','Um das Bild herum ist so ein bunter Rand.','Das Bild wird von einem Rahmen umgeben.'],'Fachbegriff „Rahmen“, Farben und Zustandspassiv.'],
- ['Das Bild ist schön.',['Insgesamt wirkt das Bild prächtig, weil die kräftigen Farben und das Gold leuchten.','Ich finde das Bild schön.','Das Bild ist echt schön und bunt.'],'Im Schluss: Wirkung nennen und mit Einzelheiten begründen.']];
+ ['Man sieht einen Ritter auf einem Pferd.',['In der Bildmitte ist ein Ritter auf einem Pferd dargestellt.','Da ist ein Ritter auf einem Pferd.','Man kann einen Ritter auf einem Pferd sehen.'],'Ortsangabe und Zustandspassiv statt „man sieht“.',["Statt „man sieht“ stehen eine genaue Ortsangabe und das Zustandspassiv.", "Der Satz ist länger und klingt deshalb besser.", "Der Satz steht jetzt in der Vergangenheit."]],
+ ['Der Ritter hat einen grauen Helm auf.',['Der Ritter trägt einen grauen Helm.','Ein grauer Helm wird vom Ritter getragen.','Der Ritter hatte einen grauen Helm auf.'],'Treffendes Verb „tragen“ statt „hat … auf“. Der Ritter handelt, also Aktiv. Und: immer Präsens.',["„Tragen“ ist das treffende Verb, und der Satz bleibt im Präsens.", "Der Satz steht im Passiv, das klingt immer sachlicher.", "Das Farbwort „grau“ wurde neu ergänzt."]],
+ ['Oben auf dem Helm ist so ein Ding mit einem Vogel.',['Auf dem Helm sitzt eine Helmzier in Form eines Adlerkopfes.','Oben auf dem Helm ist ein Vogelding.','Auf dem Helm ist irgendwas mit einem Vogel.'],'Fachbegriff statt „so ein Ding“.',["Der Fachbegriff „Helmzier“ ersetzt das ungenaue „so ein Ding“.", "Der Satz beschreibt jetzt, wie sich der Ritter fühlt.", "Der Satz steht jetzt im Zustandspassiv."]],
+ ['Die Fahne ist blau.',['Die königsblaue Fahne ist mit drei weißen Adlerköpfen verziert.','Die Fahne ist sehr blau.','Die Fahne ist blau und hat Köpfe drauf.'],'Genaues Farbwort und eine Einzelheit machen den Satz genauer.',["Ein genaueres Farbwort und eine Einzelheit machen den Satz anschaulich.", "„Sehr“ würde das Farbwort noch genauer machen.", "Der Satz enthält jetzt eine persönliche Meinung."]],
+ ['Das Pferd hat eine Decke, die voll cool aussieht.',['Das Pferd ist in eine blaue Decke mit weißen Adlerköpfen gehüllt.','Das Pferd hat eine coole blaue Decke.','Die Decke vom Pferd ist echt schön.'],'Keine Wertung wie „cool“ im Hauptteil. Lieber genau beschreiben.',["Statt der Wertung „cool“ wird genau beschrieben, wie die Decke aussieht.", "„Cool“ ist nur zu umgangssprachlich, „schön“ wäre genauso gut.", "Der Satz ist jetzt kürzer."]],
+ ['Man sieht auch, dass das Pferd rosa Beine hat.',['Die Beine des Pferdes sind rosa gemalt.','Auch sieht man rosa Beine bei dem Pferd.','Das Pferd hatte rosa Beine.'],'Zustandspassiv statt „man sieht“, und kürzer.',["Zustandspassiv statt „man sieht“: Der Satz wird kürzer und sachlicher.", "Der Satz steht jetzt im Präteritum.", "Der Satz erklärt, warum die Beine rosa sind."]],
+ ['Rechts ist eine Pflanze.',['In der rechten Bildhälfte wächst eine grüne Ranke mit roten Blüten.','Rechts ist eine grüne Pflanze.','Rechts wuchs eine Pflanze.'],'Genaue Ortsangabe, Fachbegriff „Ranke“ und treffendes Verb „wachsen“.',["Genaue Ortsangabe, der Fachbegriff „Ranke“ und das treffende Verb „wachsen“.", "Längere Wörter sind immer besser als kurze.", "Der Satz steht jetzt im Zustandspassiv."]],
+ ['Um das Bild ist ein Rand.',['Das Bild ist von einem Rahmen aus blauen, goldenen und roten Streifen umgeben.','Um das Bild herum ist so ein bunter Rand.','Das Bild wird von einem Rahmen umgeben.'],'Fachbegriff „Rahmen“, Farben und Zustandspassiv.',["Fachbegriff „Rahmen“, genaue Farben und Zustandspassiv mit „ist … umgeben“.", "„Wird … umgeben“ wäre genauso gut, das ist dasselbe.", "Der Satz enthält jetzt eine Wertung."]],
+ ['Das Bild ist schön.',['Insgesamt wirkt das Bild prächtig, weil die kräftigen Farben und das Gold leuchten.','Ich finde das Bild schön.','Das Bild ist echt schön und bunt.'],'Im Schluss: Wirkung nennen und mit Einzelheiten begründen.',["Die Wirkung wird genannt und mit Einzelheiten aus dem Bild begründet.", "Im Schluss ist „Ich finde“ die wichtigste Formulierung.", "„Bunt“ wäre genauer als „prächtig“."]]];
 
 /* ---------- Fortschritt ---------- */
 const done=id=>!!(LS.get('done')||{})[id];
@@ -165,13 +176,14 @@ function renderLabel(id){const L=LABEL[id];let st=0;let assign={};let selMk=null
   <div class="panel"><p class="task">${S.name}${L.stages.length>1?`<span class="stage ${S.cls}">${st+1} von ${L.stages.length}</span>`:''}</p>
   <p style="margin:0 0 6px">Tippe auf eine Markierung im Bild und dann auf den passenden Begriff. Oder umgekehrt.</p>
   <div class="chips" id="chips"></div>
-  <div class="lab-wrap"><div class="pic" id="pic"><img src="${L.img}" alt="${L.title}"></div>
+  <div class="lab-wrap"><div class="pic${L.lead?' lead':''}${L.stages.some(z=>z.items.some(i=>/[tb]/.test(i[4]||'')))?' tb':''}" id="pic"><img src="${L.img}" alt="${L.title}"></div>
   <div><ul class="legend" id="legend"></ul>
   <div class="btns"><button class="btn" id="check">Prüfen</button><button class="btn sec" id="reset">Neu starten</button></div>
   <div class="msg" id="msg"></div></div></div></div>`;
   const pic=$('#pic');
   // earlier stages shown as solved
   all.forEach(([k,w,x,y])=>{const cur=S.items.some(i=>i[0]===k);const b=document.createElement('button');b.className='mk'+(isNaN(k)?' l':'')+(cur?'':' ok');b.textContent=k;b.style.left=(x/L.w*100)+'%';b.style.top=(y/L.h*100)+'%';b.dataset.k=k;b.setAttribute('aria-label','Markierung '+k);if(cur)b.onclick=()=>pickMk(k);pic.appendChild(b)});
+  if(L.lead)leadLines(pic,L,all);
   const chips=$('#chips');shuffle(S.items.map(i=>i[1])).forEach(w=>{const c=document.createElement('button');c.className='chip';c.textContent=w;c.dataset.w=w;c.onclick=()=>pickChip(w);chips.appendChild(c)});
   $('#check').onclick=check;$('#reset').onclick=()=>{st=0;assign={};draw()};
   upd();}
@@ -191,6 +203,26 @@ function renderLabel(id){const L=LABEL[id];let st=0;let assign={};let selMk=null
   else{m.className='msg bad';m.textContent=`${ok} von ${S.items.length} richtig. Die roten Markierungen sind wieder frei. Versuche es noch einmal!`;
    setTimeout(()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('used',Object.values(assign).includes(c.dataset.w)))},0)}}
  draw();}
+
+/* Markierungen am Rand mit Linien zum Bildteil */
+function leadLines(pic,L,all){const img=pic.querySelector('img');const NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg');pic.appendChild(svg);
+ const lay=()=>{const iw=img.clientWidth,ih=img.clientHeight,ox=img.offsetLeft,oy=img.offsetTop;if(!ih)return;
+  const gap=Math.max(34,Math.min(40,ih/9));
+  const pts=all.map(([k,,x,y,sd])=>({k,tx:ox+x/L.w*iw,ty:oy+y/L.h*ih,side:sd||(x<L.w/2?'l':'r')}));
+  ['l','r'].forEach(sd=>{const g=pts.filter(p=>p.side===sd).sort((a,b)=>a.ty-b.ty);let last=-1e9;
+   g.forEach(p=>{p.my=Math.max(p.ty,last+gap,oy+14);last=p.my});
+   let max=oy+ih-14;for(let i=g.length-1;i>=0;i--){g[i].my=Math.min(g[i].my,max);max=g[i].my-gap}});
+  ['t','b'].forEach(sd=>{const g=pts.filter(p=>p.side===sd).sort((a,b)=>a.tx-b.tx);let last=-1e9;
+   g.forEach(p=>{p.mx=Math.max(p.tx,last+gap,ox+14);last=p.mx});
+   let max=ox+iw-14;for(let i=g.length-1;i>=0;i--){g[i].mx=Math.min(g[i].mx,max);max=g[i].mx-gap}
+   g.forEach(p=>p.my=sd==='t'?oy/2:oy+ih+(pic.clientHeight-oy-ih)/2)});
+  let h='';pts.forEach(p=>{if(p.side==='l')p.mx=ox/2;if(p.side==='r')p.mx=ox+iw+(pic.clientWidth-ox-iw)/2;
+   const col=isNaN(p.k)?'var(--accent2)':'var(--accent)';const ex=p.side==='l'?p.mx+14:p.side==='r'?p.mx-14:p.mx,ey=p.side==='t'?p.my+14:p.side==='b'?p.my-14:p.my;
+   h+=`<line x1="${ex}" y1="${ey}" x2="${p.tx}" y2="${p.ty}" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="${ex}" y1="${ey}" x2="${p.tx}" y2="${p.ty}" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${p.tx}" cy="${p.ty}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2.5"/>`;
+   const b=pic.querySelector(`.mk[data-k="${p.k}"]`);if(b){b.style.left=p.mx+'px';b.style.top=p.my+'px'}});
+  svg.innerHTML=h};
+ if(img.complete)lay();img.addEventListener('load',lay);const ro=new ResizeObserver(lay);ro.observe(pic)}
 
 /* ---------- Zustandspassiv ---------- */
 function renderPassiv(){let tab='vorher';const state=LS.get('passiv')||{};
@@ -219,16 +251,26 @@ function renderPassiv(){let tab='vorher';const state=LS.get('passiv')||{};
  draw();}
 
 /* ---------- Textwerkstatt ---------- */
-function renderText(){const solved={};let act=null;let first=0;const tried={};
- function draw(){$('#app').innerHTML=`<h2>Textwerkstatt</h2><p class="lead">Ein Schüler hat das Hartmann-Bild beschrieben. Inhaltlich stimmt fast alles, aber die Formulierungen sind ungenau. Tippe auf eine gelb markierte Stelle und wähle die beste Verbesserung.</p>
+function renderText(){const solved={};let act=null;let first=0,firstWhy=0;const tried={},triedWhy={};
+ function draw(){$('#app').innerHTML=`<h2>Textwerkstatt</h2><p class="lead">Ein Schüler hat das Hartmann-Bild beschrieben. Inhaltlich stimmt fast alles, aber die Formulierungen sind ungenau. Tippe auf eine gelb markierte Stelle, wähle die beste Verbesserung und begründe sie.</p>
   <div class="text" id="txt">${TEXT.map((t,i)=>`<span class="weak ${solved[i]?'done':''} ${act===i?'act':''}" data-i="${i}">${solved[i]?t[1][0]:t[0]}</span>`).join(' ')}</div>
   <div class="panel" id="box" style="margin-top:14px">${act===null?'<p style="margin:0">Wähle eine gelb markierte Stelle.</p>':''}</div>
   <div class="msg" id="msg"></div>`;
   document.querySelectorAll('.weak').forEach(w=>w.onclick=()=>{const i=+w.dataset.i;if(solved[i])return;act=i;draw();showBox(i)});
-  const n=Object.keys(solved).length;if(n===TEXT.length){markDone('text');const m=$('#msg');m.className='msg ok';m.innerHTML=`Der Text ist jetzt genau und sachlich. ${first} von ${TEXT.length} Stellen hast du beim ersten Versuch verbessert. Du hast das Siegel ✒️ verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}}
+  const n=Object.keys(solved).length;if(n===TEXT.length){markDone('text');const m=$('#msg');m.className='msg ok';m.innerHTML=`Der Text ist jetzt genau und sachlich. ${first} von ${TEXT.length} Sätzen und ${firstWhy} von ${TEXT.length} Begründungen hattest du beim ersten Versuch richtig. Du hast das Siegel ✒️ verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}}
  function showBox(i){const t=TEXT[i];const opts=shuffle(t[1].map((o,j)=>[o,j===0]));
-  $('#box').innerHTML=`<p class="task">Wie lautet der Satz besser?</p><p style="margin-top:0;color:var(--muted)">„${t[0]}“</p><div class="opts">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="why">${t[2]}</div>`;
-  document.querySelectorAll('#box .opt').forEach(o=>o.onclick=()=>{if(o.dataset.c==='1'){o.classList.add('ok');$('#box .why').style.display='block';if(!tried[i])first++;solved[i]=1;setTimeout(()=>{act=null;draw();if(Object.keys(solved).length<TEXT.length){$('#box').innerHTML=`<p style="margin:0"><b>Richtig!</b> ${t[2]}</p>`}},900)}else{o.classList.add('bad');tried[i]=1;$('#box .why').style.display='block'}})}
+  $('#box').innerHTML=`<p class="task">Schritt 1: Wie lautet der Satz besser?</p><p style="margin-top:0;color:var(--muted)">„${t[0]}“</p><div class="opts" id="o1">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h1"></div><div id="s2"></div>`;
+  let done1=false;
+  document.querySelectorAll('#o1 .opt').forEach(o=>o.onclick=()=>{if(done1)return;
+   if(o.dataset.c==='1'){done1=true;o.classList.add('ok');if(!tried[i])first++;$('#h1').textContent='';step2(i)}
+   else{o.classList.add('bad');tried[i]=1;$('#h1').textContent='Noch nicht. Welche Fassung ist genauer und sachlicher?'}})}
+ function step2(i){const t=TEXT[i];const opts=shuffle(t[3].map((o,j)=>[o,j===0]));
+  $('#s2').innerHTML=`<div class="step2"><p class="task">Schritt 2: Warum ist dieser Satz besser?</p><div class="opts" id="o2">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h2"></div></div>`;
+  let done2=false;
+  document.querySelectorAll('#o2 .opt').forEach(o=>o.onclick=()=>{if(done2)return;
+   if(o.dataset.c==='1'){done2=true;o.classList.add('ok');if(!triedWhy[i])firstWhy++;solved[i]=1;
+    setTimeout(()=>{act=null;draw();if(Object.keys(solved).length<TEXT.length){$('#box').innerHTML=`<p style="margin:0"><b>Richtig!</b> ${t[2]} Wähle die nächste gelbe Stelle.</p>`}},1100)}
+   else{o.classList.add('bad');triedWhy[i]=1;$('#h2').textContent='Das stimmt nicht. Vergleiche den neuen Satz noch einmal genau mit dem alten.'}})}
  draw();}
 render();
 </script>
