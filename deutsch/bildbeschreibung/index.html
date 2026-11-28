@@ -180,7 +180,7 @@ function render(){const h=location.hash.slice(1);$('#homeBtn').classList.toggle(
  renderHome();}
 
 function renderHome(){const n=STATIONS.filter(s=>done(s.id)).length;
- $('#app').innerHTML=`<section class="hero"><div class="hero-t"><p class="kicker">Deutsch · Klasse 7</p><h2>Übungen zur Bildbeschreibung</h2><p class="lead">Übe die Fachbegriffe, das Zustandspassiv und gute Formulierungen. Für jede geschaffte Station bekommst du ein Siegel.</p></div><figure class="hero-i"><video controls muted playsinline preload="none" poster="img/intro-poster.jpg" aria-label="Intro-Video, 13 Sekunden, ohne Ton"><source src="img/intro.mp4" type="video/mp4"></video><figcaption>Intro ansehen · 13 Sekunden, ohne Ton</figcaption></figure></section>
+ $('#app').innerHTML=`<section class="hero"><div class="hero-t"><p class="kicker">Deutsch · Klasse 7</p><h2>Übungen zur Bildbeschreibung</h2><p class="lead">Übe die Fachbegriffe, das Zustandspassiv und gute Formulierungen. Für jede geschaffte Station bekommst du ein Siegel.</p></div><figure class="hero-i"><video controls muted playsinline preload="none" poster="img/intro-poster.jpg" aria-label="Intro-Video, 17 Sekunden, ohne Ton"><source src="img/intro.mp4" type="video/mp4"></video><figcaption>Intro ansehen · 17 Sekunden, ohne Ton</figcaption></figure></section>
  <div class="progress">${n} von ${STATIONS.length} Siegeln gesammelt${n===STATIONS.length?' 🎉 Du bist bereit für die Klassenarbeit!':''}<div class="bar"><i style="width:${n/STATIONS.length*100}%"></i></div></div>
  <div class="grid">${STATIONS.map(s=>`<div class="card ${done(s.id)?'done':''}" onclick="go('${s.id}')"><div class="seal">${s.seal}</div><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('')}</div>`;}
 
