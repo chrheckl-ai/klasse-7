@@ -77,9 +77,15 @@ select.ok{border-color:var(--ok);background:#e8f5e9}select.bad{border-color:var(
 .hint{font-size:.92rem;margin-top:6px;color:var(--bad)}
 .rule{border-left:4px solid var(--accent);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0 14px}
 .text{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:1.08rem;line-height:2}
-.weak{background:#fff3c4;border-bottom:2px dashed #b28900;cursor:pointer;padding:1px 3px;border-radius:4px}
-.weak.done{background:#e8f5e9;border-bottom:2px solid var(--ok)}
-.weak.act{outline:3px solid #ffd54f}
+.sn{padding:1px 2px;border-radius:4px;color:#8a8f99}
+.sn.done{color:var(--ok)}
+.sn.act{color:var(--ink);background:#fff3c4;box-shadow:0 0 0 2px #e0b400;padding:2px 4px}
+.cmp{display:grid;gap:8px;margin:4px 0 14px}
+.cmp .s{border-radius:10px;padding:10px 14px;font-size:1.1rem;border:2px solid var(--line);background:#fff}
+.cmp .s small{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+.cmp .old{border-color:#e0b400;background:#fffbea}
+.cmp .new{border-color:var(--ok);background:#f1f8f1}
+.prog{font-size:.9rem;color:var(--muted);margin:0 0 8px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tab{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600}
 .tab.on{border-color:var(--accent);color:var(--accent)}
@@ -140,15 +146,15 @@ const PASSIV={
    [['Die Fahne wird vom Ritter über den Kopf gehoben.','Die Fahne weht über dem Kopf des Ritters.'],1,'Hier „tut“ die Fahne etwas: Aktiv mit treffendem Verb.']]}};
 
 const TEXT=[
- ['Man sieht einen Ritter auf einem Pferd.',['In der Bildmitte ist ein Ritter auf einem Pferd dargestellt.','Da ist ein Ritter auf einem Pferd.','Man kann einen Ritter auf einem Pferd sehen.'],'Ortsangabe und Zustandspassiv statt „man sieht“.',["Statt „man sieht“ stehen eine genaue Ortsangabe und das Zustandspassiv.", "Der Satz ist länger und klingt deshalb besser.", "Der Satz steht jetzt in der Vergangenheit."]],
- ['Der Ritter hat einen grauen Helm auf.',['Der Ritter trägt einen grauen Helm.','Ein grauer Helm wird vom Ritter getragen.','Der Ritter hatte einen grauen Helm auf.'],'Treffendes Verb „tragen“ statt „hat … auf“. Der Ritter handelt, also Aktiv. Und: immer Präsens.',["„Tragen“ ist das treffende Verb, und der Satz bleibt im Präsens.", "Der Satz steht im Passiv, das klingt immer sachlicher.", "Das Farbwort „grau“ wurde neu ergänzt."]],
- ['Oben auf dem Helm ist so ein Ding mit einem Vogel.',['Auf dem Helm sitzt eine Helmzier in Form eines Adlerkopfes.','Oben auf dem Helm ist ein Vogelding.','Auf dem Helm ist irgendwas mit einem Vogel.'],'Fachbegriff statt „so ein Ding“.',["Der Fachbegriff „Helmzier“ ersetzt das ungenaue „so ein Ding“.", "Der Satz beschreibt jetzt, wie sich der Ritter fühlt.", "Der Satz steht jetzt im Zustandspassiv."]],
- ['Die Fahne ist blau.',['Die königsblaue Fahne ist mit drei weißen Adlerköpfen verziert.','Die Fahne ist sehr blau.','Die Fahne ist blau und hat Köpfe drauf.'],'Genaues Farbwort und eine Einzelheit machen den Satz genauer.',["Ein genaueres Farbwort und eine Einzelheit machen den Satz anschaulich.", "„Sehr“ würde das Farbwort noch genauer machen.", "Der Satz enthält jetzt eine persönliche Meinung."]],
- ['Das Pferd hat eine Decke, die voll cool aussieht.',['Das Pferd ist in eine blaue Decke mit weißen Adlerköpfen gehüllt.','Das Pferd hat eine coole blaue Decke.','Die Decke vom Pferd ist echt schön.'],'Keine Wertung wie „cool“ im Hauptteil. Lieber genau beschreiben.',["Statt der Wertung „cool“ wird genau beschrieben, wie die Decke aussieht.", "„Cool“ ist nur zu umgangssprachlich, „schön“ wäre genauso gut.", "Der Satz ist jetzt kürzer."]],
- ['Man sieht auch, dass das Pferd rosa Beine hat.',['Die Beine des Pferdes sind rosa gemalt.','Auch sieht man rosa Beine bei dem Pferd.','Das Pferd hatte rosa Beine.'],'Zustandspassiv statt „man sieht“, und kürzer.',["Zustandspassiv statt „man sieht“: Der Satz wird kürzer und sachlicher.", "Der Satz steht jetzt im Präteritum.", "Der Satz erklärt, warum die Beine rosa sind."]],
- ['Rechts ist eine Pflanze.',['In der rechten Bildhälfte wächst eine grüne Ranke mit roten Blüten.','Rechts ist eine grüne Pflanze.','Rechts wuchs eine Pflanze.'],'Genaue Ortsangabe, Fachbegriff „Ranke“ und treffendes Verb „wachsen“.',["Genaue Ortsangabe, der Fachbegriff „Ranke“ und das treffende Verb „wachsen“.", "Längere Wörter sind immer besser als kurze.", "Der Satz steht jetzt im Zustandspassiv."]],
- ['Um das Bild ist ein Rand.',['Das Bild ist von einem Rahmen aus blauen, goldenen und roten Streifen umgeben.','Um das Bild herum ist so ein bunter Rand.','Das Bild wird von einem Rahmen umgeben.'],'Fachbegriff „Rahmen“, Farben und Zustandspassiv.',["Fachbegriff „Rahmen“, genaue Farben und Zustandspassiv mit „ist … umgeben“.", "„Wird … umgeben“ wäre genauso gut, das ist dasselbe.", "Der Satz enthält jetzt eine Wertung."]],
- ['Das Bild ist schön.',['Insgesamt wirkt das Bild prächtig, weil die kräftigen Farben und das Gold leuchten.','Ich finde das Bild schön.','Das Bild ist echt schön und bunt.'],'Im Schluss: Wirkung nennen und mit Einzelheiten begründen.',["Die Wirkung wird genannt und mit Einzelheiten aus dem Bild begründet.", "Im Schluss ist „Ich finde“ die wichtigste Formulierung.", "„Bunt“ wäre genauer als „prächtig“."]]];
+ ['Man sieht einen Ritter auf einem Pferd.',['In der Bildmitte ist ein Ritter auf einem Pferd dargestellt.','Da ist ein Ritter auf einem Pferd.','Man kann einen Ritter auf einem Pferd sehen.'],'Ortsangabe und Zustandspassiv statt „man sieht“.',["Statt „man sieht“ nennt der Satz, wo der Ritter ist („in der Bildmitte“), und verwendet das Zustandspassiv „ist … dargestellt“.", "Statt der Gegenwart steht jetzt die Vergangenheit.", "Statt „Ritter“ steht jetzt ein genauerer Fachbegriff."]],
+ ['Der Ritter hat einen grauen Helm auf.',['Der Ritter trägt einen grauen Helm.','Ein grauer Helm wird vom Ritter getragen.','Der Ritter hatte einen grauen Helm auf.'],'Treffendes Verb „tragen“ statt „hat … auf“. Der Ritter handelt, also Aktiv. Und: immer Präsens.',["„Trägt“ ist treffender als „hat … auf“, und der Satz bleibt im Präsens.", "Statt Aktiv steht jetzt Passiv, das klingt sachlicher.", "Statt „grau“ steht jetzt ein genaueres Farbwort."]],
+ ['Oben auf dem Helm ist so ein Ding mit einem Vogel.',['Auf dem Helm sitzt eine Helmzier in Form eines Adlerkopfes.','Oben auf dem Helm ist ein Vogelding.','Auf dem Helm ist irgendwas mit einem Vogel.'],'Fachbegriff statt „so ein Ding“.',["Statt „so ein Ding mit einem Vogel“ stehen die Fachbegriffe „Helmzier“ und „Adlerkopf“.", "Statt „oben auf dem Helm“ steht jetzt eine genauere Ortsangabe.", "Statt „ist“ steht jetzt das Zustandspassiv."]],
+ ['Die Fahne ist blau.',['Die königsblaue Fahne ist mit drei weißen Adlerköpfen verziert.','Die Fahne ist sehr blau.','Die Fahne ist blau und hat Köpfe drauf.'],'Genaues Farbwort und eine Einzelheit machen den Satz genauer.',["Statt nur „blau“ steht ein genaueres Farbwort, und eine Einzelheit (die Adlerköpfe) kommt hinzu.", "Statt „Fahne“ steht jetzt ein Fachbegriff.", "Statt der Gegenwart steht jetzt die Vergangenheit."]],
+ ['Das Pferd hat eine Decke, die voll cool aussieht.',['Das Pferd ist in eine blaue Decke mit weißen Adlerköpfen gehüllt.','Das Pferd hat eine coole blaue Decke.','Die Decke vom Pferd ist echt schön.'],'Keine Wertung wie „cool“ im Hauptteil. Lieber genau beschreiben.',["Statt der Wertung „voll cool“ wird genau beschrieben, wie die Decke aussieht.", "Statt „cool“ steht jetzt ein höflicheres Wort mit derselben Wertung.", "Statt eines langen Satzes steht jetzt ein kurzer Satz."]],
+ ['Man sieht auch, dass das Pferd rosa Beine hat.',['Die Beine des Pferdes sind rosa gemalt.','Auch sieht man rosa Beine bei dem Pferd.','Das Pferd hatte rosa Beine.'],'Zustandspassiv statt „man sieht“, und kürzer.',["Statt „man sieht auch, dass …“ steht das Zustandspassiv „sind … gemalt“, und der Satz wird kürzer.", "Statt „rosa“ steht jetzt ein genaueres Farbwort.", "Statt der Gegenwart steht jetzt das Perfekt."]],
+ ['Rechts ist eine Pflanze.',['In der rechten Bildhälfte wächst eine grüne Ranke mit roten Blüten.','Rechts ist eine grüne Pflanze.','Rechts wuchs eine Pflanze.'],'Genaue Ortsangabe, Fachbegriff „Ranke“ und treffendes Verb „wachsen“.',["Statt „rechts“, „ist“ und „Pflanze“ stehen eine genaue Ortsangabe, das Verb „wächst“ und der Fachbegriff „Ranke“.", "Statt Aktiv steht jetzt das Zustandspassiv.", "Statt einer Ortsangabe steht jetzt eine Wertung."]],
+ ['Um das Bild ist ein Rand.',['Das Bild ist von einem Rahmen aus blauen, goldenen und roten Streifen umgeben.','Um das Bild herum ist so ein bunter Rand.','Das Bild wird von einem Rahmen umgeben.'],'Fachbegriff „Rahmen“, Farben und Zustandspassiv.',["Statt „Rand“ steht der Fachbegriff „Rahmen“, dazu kommen die Farben und das Zustandspassiv „ist … umgeben“.", "Statt „ist“ steht jetzt das Vorgangspassiv mit „wird“.", "Statt „Bild“ steht jetzt ein genauerer Begriff."]],
+ ['Das Bild ist schön.',['Insgesamt wirkt das Bild prächtig, weil die kräftigen Farben und das Gold leuchten.','Ich finde das Bild schön.','Das Bild ist echt schön und bunt.'],'Im Schluss: Wirkung nennen und mit Einzelheiten begründen.',["Statt nur „schön“ nennt der Satz die Wirkung („prächtig“) und begründet sie mit Einzelheiten.", "Statt „schön“ steht jetzt „Ich finde“, das ist im Schluss wichtig.", "Statt der Gegenwart steht jetzt die Vergangenheit."]]];
 
 /* ---------- Fortschritt ---------- */
 const done=id=>!!(LS.get('done')||{})[id];
@@ -251,26 +257,30 @@ function renderPassiv(){let tab='vorher';const state=LS.get('passiv')||{};
  draw();}
 
 /* ---------- Textwerkstatt ---------- */
-function renderText(){const solved={};let act=null;let first=0,firstWhy=0;const tried={},triedWhy={};
- function draw(){$('#app').innerHTML=`<h2>Textwerkstatt</h2><p class="lead">Ein Schüler hat das Hartmann-Bild beschrieben. Inhaltlich stimmt fast alles, aber die Formulierungen sind ungenau. Tippe auf eine gelb markierte Stelle, wähle die beste Verbesserung und begründe sie.</p>
-  <div class="text" id="txt">${TEXT.map((t,i)=>`<span class="weak ${solved[i]?'done':''} ${act===i?'act':''}" data-i="${i}">${solved[i]?t[1][0]:t[0]}</span>`).join(' ')}</div>
-  <div class="panel" id="box" style="margin-top:14px">${act===null?'<p style="margin:0">Wähle eine gelb markierte Stelle.</p>':''}</div>
-  <div class="msg" id="msg"></div>`;
-  document.querySelectorAll('.weak').forEach(w=>w.onclick=()=>{const i=+w.dataset.i;if(solved[i])return;act=i;draw();showBox(i)});
-  const n=Object.keys(solved).length;if(n===TEXT.length){markDone('text');const m=$('#msg');m.className='msg ok';m.innerHTML=`Der Text ist jetzt genau und sachlich. ${first} von ${TEXT.length} Sätzen und ${firstWhy} von ${TEXT.length} Begründungen hattest du beim ersten Versuch richtig. Du hast das Siegel ✒️ verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}}
+function renderText(){const solved={};let act=0;let first=0,firstWhy=0;const tried={},triedWhy={};
+ const nextOpen=()=>{for(let k=0;k<TEXT.length;k++)if(!solved[k])return k;return null};
+ function draw(){const n=Object.keys(solved).length;
+  $('#app').innerHTML=`<h2>Textwerkstatt</h2><p class="lead">Ein Schüler hat das Hartmann-Bild beschrieben. Inhaltlich stimmt fast alles, aber die Formulierungen sind ungenau. Verbessere den Text Satz für Satz und begründe jede Verbesserung.</p>
+  <p class="prog">${n} von ${TEXT.length} Sätzen verbessert</p>
+  <div class="text">${TEXT.map((t,i)=>`<span class="sn ${solved[i]?'done':''} ${act===i?'act':''}">${solved[i]?t[1][0]:t[0]}</span>`).join(' ')}</div>
+  <div class="panel" id="box" style="margin-top:14px"></div><div class="msg" id="msg"></div>`;
+  if(act===null){markDone('text');$('#box').remove();const m=$('#msg');m.className='msg ok';m.innerHTML=`Der Text ist jetzt genau und sachlich. ${first} von ${TEXT.length} Sätzen und ${firstWhy} von ${TEXT.length} Begründungen hattest du beim ersten Versuch richtig. Du hast das Siegel ✒️ verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}
+  else showBox(act)}
+ const cmp=(t,withNew)=>`<div class="cmp"><div class="s old"><small>Ursprünglicher Satz</small>${t[0]}</div>${withNew?`<div class="s new"><small>Verbesserter Satz</small>${t[1][0]}</div>`:''}</div>`;
  function showBox(i){const t=TEXT[i];const opts=shuffle(t[1].map((o,j)=>[o,j===0]));
-  $('#box').innerHTML=`<p class="task">Schritt 1: Wie lautet der Satz besser?</p><p style="margin-top:0;color:var(--muted)">„${t[0]}“</p><div class="opts" id="o1">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h1"></div><div id="s2"></div>`;
-  let done1=false;
-  document.querySelectorAll('#o1 .opt').forEach(o=>o.onclick=()=>{if(done1)return;
-   if(o.dataset.c==='1'){done1=true;o.classList.add('ok');if(!tried[i])first++;$('#h1').textContent='';step2(i)}
+  $('#box').innerHTML=`<div id="cmp">${cmp(t,false)}</div><div id="s1"><p class="task">Schritt 1: Wie lautet der Satz besser?</p><div class="opts" id="o1">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h1"></div></div><div id="s2"></div>`;
+  document.querySelectorAll('#o1 .opt').forEach(o=>o.onclick=()=>{
+   if(o.dataset.c==='1'){if(!tried[i])first++;$('#cmp').innerHTML=cmp(t,true);$('#s1').innerHTML='';step2(i)}
    else{o.classList.add('bad');tried[i]=1;$('#h1').textContent='Noch nicht. Welche Fassung ist genauer und sachlicher?'}})}
  function step2(i){const t=TEXT[i];const opts=shuffle(t[3].map((o,j)=>[o,j===0]));
-  $('#s2').innerHTML=`<div class="step2"><p class="task">Schritt 2: Warum ist dieser Satz besser?</p><div class="opts" id="o2">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h2"></div></div>`;
-  let done2=false;
-  document.querySelectorAll('#o2 .opt').forEach(o=>o.onclick=()=>{if(done2)return;
-   if(o.dataset.c==='1'){done2=true;o.classList.add('ok');if(!triedWhy[i])firstWhy++;solved[i]=1;
-    setTimeout(()=>{act=null;draw();if(Object.keys(solved).length<TEXT.length){$('#box').innerHTML=`<p style="margin:0"><b>Richtig!</b> ${t[2]} Wähle die nächste gelbe Stelle.</p>`}},1100)}
-   else{o.classList.add('bad');triedWhy[i]=1;$('#h2').textContent='Das stimmt nicht. Vergleiche den neuen Satz noch einmal genau mit dem alten.'}})}
+  $('#s2').innerHTML=`<p class="task">Schritt 2: Warum ist der verbesserte Satz besser? Vergleiche beide Sätze.</p><div class="opts" id="o2">${opts.map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h2"></div>`;
+  let ok=false;
+  document.querySelectorAll('#o2 .opt').forEach(o=>o.onclick=()=>{if(ok)return;
+   if(o.dataset.c==='1'){ok=true;o.classList.add('ok');if(!triedWhy[i])firstWhy++;solved[i]=1;
+    $('#h2').innerHTML='';const last=nextOpen()===null;
+    $('#s2').insertAdjacentHTML('beforeend',`<div class="btns"><button class="btn" id="nx">${last?'Fertig':'Nächster Satz'}</button></div>`);
+    $('#nx').onclick=()=>{act=nextOpen();draw()}}
+   else{o.classList.add('bad');triedWhy[i]=1;$('#h2').textContent='Das stimmt nicht. Prüfe am ursprünglichen und am verbesserten Satz, ob das wirklich so ist.'}})}
  draw();}
 render();
 </script>
