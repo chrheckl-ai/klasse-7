@@ -32,6 +32,14 @@ p.lead{color:var(--muted);margin-top:0}
 .pic img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.45);padding:0}
 .mk.l{border-radius:6px;background:var(--accent2)}
+.mk.prev{background:#c3c6cc!important;color:#fff!important;border-color:#fff!important;width:24px;height:24px;font-size:.72rem;cursor:default;box-shadow:none}
+.ptag{position:absolute;white-space:nowrap;font-size:11px;font-weight:600;color:#5b6475;background:rgba(255,255,255,.88);border-radius:6px;padding:1px 5px;pointer-events:none;line-height:1.4}
+.ptag.pr,.ptag.pl{top:50%;transform:translateY(-50%)}.ptag.pl{left:calc(100% + 4px)}.ptag.pr{right:calc(100% + 4px)}
+.ptag.pt,.ptag.pb{left:50%;transform:translateX(-50%)}.ptag.pt{top:calc(100% + 3px)}.ptag.pb{bottom:calc(100% + 3px)}
+.dtag{z-index:3;right:auto!important}.dtag.pl{transform:translate(9px,-50%)}.dtag.pr{transform:translate(calc(-100% - 9px),-50%)}
+.pic:not(.lead) .ptag{top:50%;transform:translateY(-50%)}
+.hintbox{display:flex;gap:12px;align-items:center;min-height:48px;margin:2px 0 10px;padding:8px 12px;border-radius:10px;background:#fff8dc;border:1px solid #ecd9a0;font-size:.98rem}
+.hb-empty{color:var(--muted)}.hb-pic svg{display:block;width:96px;height:40px}
 .mk.sel{outline:4px solid #ffd54f;outline-offset:1px}
 .mk.filled{background:#fff;color:var(--ink);border-color:var(--accent)}.mk.l.filled{border-color:var(--accent2)}
 .mk.ok{background:var(--ok)!important;color:#fff!important;border-color:#fff!important}
@@ -134,9 +142,19 @@ const LABEL={
   stages:[{name:'Beschrifte das Pferd',cls:'',items:[['1','die Mähne',1020,200,'t'],['2','der Sattel',767,423,'r'],['3','der Steigbügel',690,650,'b'],['4','der Zügel',830,240,'t'],['5','der Schweif',220,800,'l'],['6','der Huf',510,950,'b'],['7','das Zaumzeug',1100,330,'r'],['8','der Sattelbogen',743,283,'t']]}]},
  walther:{title:'Walther von Klingen beim Turnier',img:'img/walther.jpg',w:942,h:1330,seal:'⚔️',lead:1,
   intro:'Buchmalerei aus dem Codex Manesse, um 1300.',
+  hints:{
+   'die Zinnenmauer':['Eine Mauer mit Zinnen: Oben wechseln sich hohe Mauerstücke und Lücken ab, wie bei einer Burg.','<svg viewBox="0 0 120 50"><path d="M4 46V14h16v12h16V14h16v12h16V14h16v12h16V14h16v32z" fill="#e8b923" stroke="#8a1c2b" stroke-width="3"/></svg>'],
+   'die Bogenreihe':['Mehrere Bögen nebeneinander. Ein Bogen ist eine nach oben gewölbte Form, wie bei einem Torbogen.','<svg viewBox="0 0 120 50"><path d="M4 8h112v8M4 46V16q14 26 28 0q14 26 28 0q14 26 28 0q14 26 28 0V46" fill="none" stroke="#8a1c2b" stroke-width="4" stroke-linejoin="round"/></svg>'],
+   'die Zuschauerin':['Frau, die bei etwas zuschaut.'],
+   'der Blumenkranz':['Ring aus Blumen, der auf dem Kopf getragen wird.'],
+   'die Geste':['Bewegung mit der Hand, die etwas ausdrückt.'],
+   'das Rautenmuster':['Muster aus schräg gestellten Vierecken, ähnlich wie kariert.','<svg viewBox="0 0 120 50"><defs><pattern id="rt" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 0L20 10L10 20L0 10z" fill="#2e7d4f"/><path d="M0 0L10 0L0 10zM20 0L10 0L20 10zM0 20L10 20L0 10zM20 20L10 20L20 10z" fill="#c0392b"/></pattern></defs><rect x="4" y="5" width="112" height="40" rx="4" fill="url(#rt)"/></svg>'],
+   'die Pfauenfeder':['Lange, bunte Feder des Pfaus mit einem „Auge“ am Ende.'],
+   'gestreift':['Mit Streifen.'],
+   'der Sehschlitz':['Schmale Öffnung im Helm zum Durchsehen.']},
   stages:[
    {name:'Durchgang 1: die Basics',cls:'',items:[['1','die Zinnenmauer',95,425,'l'],['2','die Bogenreihe',420,100,'t'],['3','die Zuschauerin',830,300,'r'],['4','der Blumenkranz',482,192,'t'],['5','die Geste',550,262,'t'],['6','das Rautenmuster',150,1100,'l']]},
-   {name:'Durchgang 2: die Details',cls:'t',items:[['A','die Pfauenfeder',516,520,'l'],['B','die Krone',530,805,'r'],['C','gestreift',190,735,'l'],['D','der Sehschlitz',140,848,'l']]}]},
+   {name:'Durchgang 2: die Details',cls:'t',items:[['A','die Pfauenfeder',516,520,'l'],['B','gestreift',190,735,'l'],['C','der Sehschlitz',140,848,'l']]}]},
  ruestung:{title:'Die Rüstung von George Clifford',img:'img/ruestung.jpg',w:939,h:1200,seal:'🛡️',lead:1,
   intro:'Eine Plattenrüstung aus England, um 1586.',
   stages:[
@@ -233,20 +251,20 @@ function renderLabel(id,O={}){const L=LABEL[id];const EL=O.el||$('#app');let st=
   EL.innerHTML=`${O.el?'':`<h2>${L.title}</h2><p class="lead">${L.intro}</p>`}
   <div class="panel"><p class="task">${S.name}${L.stages.length>1?`<span class="stage ${S.cls}">${st+1} von ${L.stages.length}</span>`:''}</p>
   <p style="margin:0 0 6px">Tippe auf eine Markierung im Bild und dann auf den passenden Begriff. Oder umgekehrt.</p>
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips"></div>${L.hints?'<div class="hintbox" id="hint"><span class="hb-empty">💡 Tippe auf ein Wort, dann siehst du hier, was es bedeutet.</span></div>':''}
   <div class="lab-wrap"><div class="pic${L.lead?' lead':''}${L.stages.some(z=>z.items.some(i=>/[tb]/.test(i[4]||'')))?' tb':''}" id="pic"><img src="${L.img}" alt="${L.title}"></div>
   <div><ul class="legend" id="legend"></ul>
   <div class="btns"><button class="btn" id="check">Prüfen</button><button class="btn sec" id="reset">Neu starten</button></div>
   <div class="msg" id="msg"></div></div></div></div>`;
   const pic=$('#pic');
   // earlier stages shown as solved
-  all.forEach(([k,w,x,y])=>{const cur=S.items.some(i=>i[0]===k);const b=document.createElement('button');b.className='mk'+(isNaN(k)?' l':'')+(cur?'':' ok');b.textContent=k;b.style.left=(x/L.w*100)+'%';b.style.top=(y/L.h*100)+'%';b.dataset.k=k;b.setAttribute('aria-label','Markierung '+k);if(cur)b.onclick=()=>pickMk(k);pic.appendChild(b)});
-  if(L.lead)leadLines(pic,L,all);
+  all.forEach(([k,w,x,y])=>{const cur=S.items.some(i=>i[0]===k);const b=document.createElement('button');b.className='mk'+(isNaN(k)?' l':'')+(cur?'':' prev');b.textContent=k;if(!cur){b.tabIndex=-1;if(!L.lead){const t=document.createElement('span');t.className='ptag '+(x/L.w>0.7?'pr':'pl');t.textContent=w;b.appendChild(t)}};b.style.left=(x/L.w*100)+'%';b.style.top=(y/L.h*100)+'%';b.dataset.k=k;b.setAttribute('aria-label','Markierung '+k);if(cur)b.onclick=()=>pickMk(k);pic.appendChild(b)});
+  if(L.lead)leadLines(pic,L,all,S.items.map(i=>i[0]));
   const chips=$('#chips');shuffle(S.items.map(i=>i[1])).forEach(w=>{const c=document.createElement('button');c.className='chip';c.textContent=w;c.dataset.w=w;c.onclick=()=>pickChip(w);chips.appendChild(c)});
   $('#check').onclick=check;$('#reset').onclick=()=>{st=0;assign={};draw()};
   upd();}
  function pickMk(k){selMk=k;if(selChip){assign[k]=selChip;selChip=null;selMk=null}upd()}
- function pickChip(w){for(const k in assign)if(assign[k]===w)delete assign[k];if(selMk){assign[selMk]=w;selMk=null}else selChip=(selChip===w?null:w);upd()}
+ function pickChip(w){if(L.hints&&L.hints[w]){const H=L.hints[w];$('#hint').innerHTML=`${H[1]?`<span class="hb-pic">${H[1]}</span>`:''}<span><b>${w}:</b> ${H[0]}</span>`}for(const k in assign)if(assign[k]===w)delete assign[k];if(selMk){assign[selMk]=w;selMk=null}else selChip=(selChip===w?null:w);upd()}
  function upd(){const S=L.stages[st];
   document.querySelectorAll('.mk').forEach(b=>{const k=b.dataset.k;if(!S.items.some(i=>i[0]===k))return;b.classList.remove('ok','bad');b.classList.toggle('sel',selMk===k);b.classList.toggle('filled',!!assign[k])});
   document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('sel',selChip===c.dataset.w);c.classList.toggle('used',Object.values(assign).includes(c.dataset.w))});
@@ -264,7 +282,7 @@ function renderLabel(id,O={}){const L=LABEL[id];const EL=O.el||$('#app');let st=
  draw();}
 
 /* Markierungen am Rand mit Linien zum Bildteil */
-function leadLines(pic,L,all){const img=pic.querySelector('img');const NS='http://www.w3.org/2000/svg';
+function leadLines(pic,L,all,cur){const img=pic.querySelector('img');const NS='http://www.w3.org/2000/svg';
  const svg=document.createElementNS(NS,'svg');pic.appendChild(svg);
  const lay=()=>{const iw=img.clientWidth,ih=img.clientHeight,ox=img.offsetLeft,oy=img.offsetTop;if(!ih)return;
   const gap=Math.max(34,Math.min(40,ih/9));
@@ -277,10 +295,12 @@ function leadLines(pic,L,all){const img=pic.querySelector('img');const NS='http:
    let max=ox+iw-14;for(let i=g.length-1;i>=0;i--){g[i].mx=Math.min(g[i].mx,max);max=g[i].mx-gap}
    g.forEach(p=>p.my=sd==='t'?oy/2:oy+ih+(pic.clientHeight-oy-ih)/2)});
   let h='';pts.forEach(p=>{if(p.side==='l')p.mx=ox/2;if(p.side==='r')p.mx=ox+iw+(pic.clientWidth-ox-iw)/2;
-   const col=isNaN(p.k)?'var(--accent2)':'var(--accent)';const ex=p.side==='l'?p.mx+14:p.side==='r'?p.mx-14:p.mx,ey=p.side==='t'?p.my+14:p.side==='b'?p.my-14:p.my;
+   const col=cur&&!cur.includes(p.k)?'#b4b8c0':isNaN(p.k)?'var(--accent2)':'var(--accent)';const ex=p.side==='l'?p.mx+14:p.side==='r'?p.mx-14:p.mx,ey=p.side==='t'?p.my+14:p.side==='b'?p.my-14:p.my;
    h+=`<line x1="${ex}" y1="${ey}" x2="${p.tx}" y2="${p.ty}" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="${ex}" y1="${ey}" x2="${p.tx}" y2="${p.ty}" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${p.tx}" cy="${p.ty}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2.5"/>`;
    const b=pic.querySelector(`.mk[data-k="${p.k}"]`);if(b){b.style.left=p.mx+'px';b.style.top=p.my+'px'}});
-  svg.innerHTML=h};
+  svg.innerHTML=h;
+  pic.querySelectorAll('.dtag').forEach(e=>e.remove());
+  if(cur)pts.filter(p=>!cur.includes(p.k)).forEach(p=>{const w=(all.find(i=>i[0]===p.k)||[])[1];const t=document.createElement('span');t.className='ptag dtag '+(p.tx>ox+iw*0.6?'pr':'pl');t.textContent=w;t.style.left=p.tx+'px';t.style.top=p.ty+'px';pic.appendChild(t)})};
  if(img.complete)lay();img.addEventListener('load',lay);const ro=new ResizeObserver(lay);ro.observe(pic)}
 
 /* ---------- Zustandspassiv ---------- */
