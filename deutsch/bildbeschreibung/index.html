@@ -82,6 +82,15 @@ select.ok{border-color:var(--ok);background:#e8f5e9}select.bad{border-color:var(
 .hero-i{margin:0}.hero-i video{display:block;width:100%;border-radius:10px;background:#f4ead4;box-shadow:0 6px 18px rgba(60,30,10,.2)}
 .hero-i figcaption{font-size:.78rem;color:var(--muted);margin-top:8px;text-align:center}
 @media(max-width:620px){.hero{grid-template-columns:1fr;padding:18px}.hero-i{order:-1}}
+.extra{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:22px;background:#fff;border:2px dashed var(--accent2);border-radius:16px;padding:18px 20px}
+.extra img{width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(60,30,10,.2)}
+.extra h3{margin:2px 0 6px;font-size:1.3rem}.extra p{margin:0 0 10px}.extra .kicker{margin:0;font-weight:700;color:var(--accent2);font-size:.9rem}
+@media(max-width:560px){.extra{grid-template-columns:90px minmax(0,1fr);padding:14px}}
+.fello{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:18px;padding:16px 18px;border-radius:14px;background:#eaf3f8;border:2px solid var(--accent2)}
+.fello .btn{text-decoration:none}
+.gap{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--line);text-align:center;font-weight:700}.gap.ok{color:var(--ok);border-color:var(--ok)}
+.vwrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}.vimg{width:100%;border-radius:8px;position:sticky;top:12px}
+@media(max-width:700px){.vwrap{grid-template-columns:1fr}.vimg{position:static;max-width:320px}}
 .rule{border-left:4px solid var(--accent);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0 14px}
 .text{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:1.08rem;line-height:2}
 .sn{padding:1px 2px;border-radius:4px;color:#8a8f99}
@@ -123,6 +132,11 @@ const LABEL={
  pferd:{title:'Ein Pferd beim Turnier',img:'img/pferd.jpg',w:1350,h:1050,seal:'🐎',lead:1,
   intro:'Hier siehst du Teile, die auf dem Hartmann-Bild verdeckt sind.',
   stages:[{name:'Beschrifte das Pferd',cls:'',items:[['1','die Mähne',1020,200,'t'],['2','der Sattel',767,423,'r'],['3','der Steigbügel',690,650,'b'],['4','der Zügel',830,240,'t'],['5','der Schweif',220,800,'l'],['6','der Huf',510,950,'b'],['7','das Zaumzeug',1100,330,'r'],['8','der Sattelbogen',743,283,'t']]}]},
+ walther:{title:'Walther von Klingen beim Turnier',img:'img/walther.jpg',w:942,h:1330,seal:'⚔️',lead:1,
+  intro:'Buchmalerei aus dem Codex Manesse, um 1300.',
+  stages:[
+   {name:'Durchgang 1: die Basics',cls:'',items:[['1','die Zinnenmauer',95,425,'l'],['2','die Bogenreihe',420,100,'t'],['3','die Zuschauerin',830,300,'r'],['4','der Blumenkranz',482,192,'t'],['5','die Geste',550,262,'t'],['6','das Rautenmuster',150,1100,'l']]},
+   {name:'Durchgang 2: die Details',cls:'t',items:[['A','die Pfauenfeder',516,520,'l'],['B','die Krone',530,805,'r'],['C','gestreift',190,735,'l'],['D','der Sehschlitz',140,848,'l']]}]},
  ruestung:{title:'Die Rüstung von George Clifford',img:'img/ruestung.jpg',w:939,h:1200,seal:'🛡️',lead:1,
   intro:'Eine Plattenrüstung aus England, um 1586.',
   stages:[
@@ -135,6 +149,33 @@ const STATIONS=[
  {id:'ruestung',t:'Station 3: Die Rüstung',d:'Von Helm bis Panzerhandschuh',seal:'🛡️'},
  {id:'passiv',t:'Station 4: Zustandspassiv',d:'Vorher und nachher, Lückensätze, Stilfragen',seal:'🏰'},
  {id:'text',t:'Station 5: Textwerkstatt',d:'Einen Schülertext genauer und besser formulieren',seal:'✒️'}];
+
+const FELLO_WALTHER='';
+const WORT=[
+ ['das Turnier','Wettkampf von Rittern, bei dem viele Menschen zuschauen'],
+ ['der Zweikampf','Kampf zwischen zwei Rittern, die mit Lanzen aufeinander zureiten (auch: das Lanzenstechen)'],
+ ['der Gegner','der Ritter, gegen den jemand kämpft'],
+ ['die Zinnenmauer','Mauer, die oben Zinnen hat'],
+ ['die Tribüne','erhöhter Platz, von dem aus Menschen zuschauen'],
+ ['die Bogenreihe','mehrere Bögen nebeneinander, wie ein Dach über den Frauen'],
+ ['die Zuschauerin','Frau, die bei etwas zuschaut'],
+ ['der Blumenkranz','Ring aus Blumen, der auf dem Kopf getragen wird'],
+ ['die Pfauenfeder','lange, bunte Feder des Pfaus mit einem „Auge“ am Ende'],
+ ['die Krone, gekrönt','Schmuck auf dem Kopf von Königen; gekrönt = mit einer Krone'],
+ ['das Rautenmuster','Muster aus schräg gestellten Vierecken, ähnlich wie kariert'],
+ ['gestreift','mit Streifen'],
+ ['der Sehschlitz','schmale Öffnung im Helm zum Durchsehen'],
+ ['die Geste','Bewegung mit der Hand, die etwas ausdrückt']];
+const VERB=[
+ ['Der Ritter rechts ___ seine Lanze gegen den Gegner.',['stößt','stützt','beobachtet']],
+ ['Er ___ den Ritter links am Helm.',['trifft','fällt','zeigt']],
+ ['Der Ritter links ___ rückwärts vom Pferd.',['stürzt','stößt','schaut zu']],
+ ['Seine Lanze ___ schräg zu Boden.',['fällt','trifft','beobachtet']],
+ ['Das rot-grüne Pferd ___ .',['bäumt sich auf','stützt sich','stößt sich']],
+ ['Die Frauen auf der Tribüne ___ dem Zweikampf ___ .',['schauen … zu','stürzen … zu','fallen … zu']],
+ ['Sie ___ den Kampf genau.',['beobachten','treffen','bäumen']],
+ ['Zwei Zuschauerinnen ___ ihr Kinn auf die Hand.',['stützen','stoßen','zeigen']],
+ ['Zwei andere ___ mit dem Finger nach oben.',['zeigen','fallen','stützen']]];
 
 const PASSIV={
  vorher:{name:'Vorher und nachher',intro:'Am Abend vorher wird das Turnier vorbereitet. <b>Am Morgen ist alles fertig.</b> Wähle den Satz, der beschreibt, wie es jetzt ist.',
@@ -174,6 +215,7 @@ function go(h){location.hash=h}
 window.addEventListener('hashchange',render);
 function render(){const h=location.hash.slice(1);$('#homeBtn').classList.toggle('hidden',!h);document.querySelectorAll('.back').forEach(b=>b.classList.toggle('hidden',!h));
  window.scrollTo(0,0);
+ if(h==='walther')return renderWalther();
  if(LABEL[h])return renderLabel(h);
  if(h==='passiv')return renderPassiv();
  if(h==='text')return renderText();
@@ -182,12 +224,13 @@ function render(){const h=location.hash.slice(1);$('#homeBtn').classList.toggle(
 function renderHome(){const n=STATIONS.filter(s=>done(s.id)).length;
  $('#app').innerHTML=`<section class="hero"><div class="hero-t"><p class="kicker">Deutsch · Klasse 7</p><h2>Übungen zur Bildbeschreibung</h2><p class="lead">Übe die Fachbegriffe, das Zustandspassiv und gute Formulierungen. Für jede geschaffte Station bekommst du ein Siegel.</p></div><figure class="hero-i"><video controls muted playsinline preload="none" poster="img/intro-poster.jpg" aria-label="Intro-Video, 19 Sekunden, ohne Ton"><source src="img/intro.mp4" type="video/mp4"></video><figcaption>Intro ansehen · 19 Sekunden, ohne Ton</figcaption></figure></section>
  <div class="progress">${n} von ${STATIONS.length} Siegeln gesammelt${n===STATIONS.length?' 🎉 Du bist bereit für die Klassenarbeit!':''}<div class="bar"><i style="width:${n/STATIONS.length*100}%"></i></div></div>
- <div class="grid">${STATIONS.map(s=>`<div class="card ${done(s.id)?'done':''}" onclick="go('${s.id}')"><div class="seal">${s.seal}</div><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('')}</div>`;}
+ <div class="grid">${STATIONS.map(s=>`<div class="card ${done(s.id)?'done':''}" onclick="go('${s.id}')"><div class="seal">${s.seal}</div><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('')}</div>
+ <section class="extra"><img src="img/walther.jpg" alt=""><div><p class="kicker">Neues Bild · Wortschatz</p><h3>Walther von Klingen beim Turnier</h3><p>Lerne neue Wörter für eine zweite Bildbeschreibung. Danach beschreibst du das Bild in FelloFish.</p><button class="btn" onclick="go('walther')">Zum Wortschatz ${done('walther')?'⚔️':''}</button></div></section>`;}
 
 /* ---------- Beschriften ---------- */
-function renderLabel(id){const L=LABEL[id];let st=0;let assign={};let selMk=null,selChip=null;
+function renderLabel(id,O={}){const L=LABEL[id];const EL=O.el||$('#app');let st=0;let assign={};let selMk=null,selChip=null;
  function draw(){const S=L.stages[st];const all=L.stages.slice(0,st+1).flatMap(s=>s.items);
-  $('#app').innerHTML=`<h2>${L.title}</h2><p class="lead">${L.intro}</p>
+  EL.innerHTML=`${O.el?'':`<h2>${L.title}</h2><p class="lead">${L.intro}</p>`}
   <div class="panel"><p class="task">${S.name}${L.stages.length>1?`<span class="stage ${S.cls}">${st+1} von ${L.stages.length}</span>`:''}</p>
   <p style="margin:0 0 6px">Tippe auf eine Markierung im Bild und dann auf den passenden Begriff. Oder umgekehrt.</p>
   <div class="chips" id="chips"></div>
@@ -214,6 +257,7 @@ function renderLabel(id){const L=LABEL[id];let st=0;let assign={};let selMk=null
   S.items.forEach(([k,w])=>{const good=assign[k]===w;if(good)ok++;const b=document.querySelector(`.mk[data-k="${k}"]`);b.classList.add(good?'ok':'bad');const li=document.querySelector(`#legend li[data-k="${k}"]`);li.classList.add(good?'ok':'bad');if(!good&&assign[k])delete assign[k]});
   const m=$('#msg');
   if(ok===S.items.length){if(st<L.stages.length-1){m.className='msg ok';m.innerHTML=`Alles richtig! Weiter mit ${L.stages[st+1].name}. <button class="btn" style="margin-left:8px" id="next">Weiter</button>`;$('#next').onclick=()=>{st++;assign={};draw()}}
+   else if(O.onDone){m.className='msg ok';O.onDone(m)}
    else{markDone(id);m.className='msg ok';m.innerHTML=`Super, alles richtig! Du hast das Siegel ${L.seal} verdient. <button class="btn" style="margin-left:8px" onclick="go('')">Zur Übersicht</button>`}}
   else{m.className='msg bad';m.textContent=`${ok} von ${S.items.length} richtig. Die roten Markierungen sind wieder frei. Versuche es noch einmal!`;
    setTimeout(()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('used',Object.values(assign).includes(c.dataset.w)))},0)}}
@@ -263,6 +307,42 @@ function renderPassiv(){let tab='vorher';const state=LS.get('passiv')||{};
   m.innerHTML=`Geschafft! ${t} ${all?'Du hast das Siegel 🏰 verdient. <button class="btn" style="margin-left:8px" onclick="go(\'\')">Zur Übersicht</button>':`<button class="btn" style="margin-left:8px" id="nx">Nächster Teil</button>`}`;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('done',!!state[t.dataset.t]));
   if(!all)$('#nx').onclick=()=>{tab=nextK;draw()}}
+ draw();}
+
+/* ---------- Walther von Klingen ---------- */
+function renderWalther(){let tab='bild';const state=LS.get('walther')||{};
+ const TABS={bild:'1. Am Bild beschriften',wort:'2. Was bedeutet das?',verb:'3. Treffende Verben'};
+ function draw(){
+  $('#app').innerHTML=`<h2>Walther von Klingen beim Turnier</h2><p class="lead">Neuer Wortschatz für deine Bildbeschreibung. Löse alle drei Teile, dann bekommst du das Bonus-Siegel ⚔️.</p>
+  <div class="tabs">${Object.entries(TABS).map(([k,v])=>`<button class="tab ${k===tab?'on':''} ${state[k]?'done':''}" data-t="${k}">${v}</button>`).join('')}</div>
+  <div id="wbody"></div>${felloBox()}`;
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;draw()});
+  const B=$('#wbody');
+  if(tab==='bild')renderLabel('walther',{el:B,onDone:m=>finish(m,'Alle Begriffe am Bild stimmen.')});
+  if(tab==='wort')quizWort(B);
+  if(tab==='verb')quizVerb(B);}
+ function felloBox(){return FELLO_WALTHER?`<div class="fello"><div><b>Jetzt bist du dran:</b> Beschreibe das Bild in FelloFish und nutze dabei die neuen Wörter.</div><a class="btn" href="${FELLO_WALTHER}" target="_blank" rel="noopener">Zur FelloFish-Aufgabe ↗</a></div>`:''}
+ function finish(m,t){state[tab]=1;LS.set('walther',state);const all=Object.keys(TABS).every(k=>state[k]);if(all)markDone('walther');
+  const nextK=Object.keys(TABS).find(k=>!state[k]);
+  m.className='msg ok';m.innerHTML=`Geschafft! ${t} ${all?`Du hast das Bonus-Siegel ⚔️ verdient.${FELLO_WALTHER?' Jetzt kannst du das Bild in FelloFish beschreiben.':''}`:`<button class="btn" style="margin-left:8px" id="nx">Nächster Teil</button>`}`;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('done',!!state[t.dataset.t]));
+  if(!all)$('#nx').onclick=()=>{tab=nextK;draw()}}
+ function quizWort(B){const order=shuffle(WORT.map((_,i)=>i));let pos=0,first=0,tried=false;
+  const step=()=>{if(pos===order.length){B.innerHTML=`<div class="panel"><div class="msg" id="msg"></div></div>`;return finish($('#msg'),`${first} von ${WORT.length} Wörtern beim ersten Versuch gewusst.`)}
+   const [w,e]=WORT[order[pos]];const others=shuffle(WORT.filter(x=>x[0]!==w)).slice(0,3).map(x=>x[0]);tried=false;
+   B.innerHTML=`<div class="panel"><p class="prog">Wort ${pos+1} von ${WORT.length}</p><p class="task">Welches Wort passt zur Erklärung?</p>
+   <div class="cmp"><div class="s old">${e}</div></div><div class="opts" id="o">${shuffle([w,...others]).map(o=>`<button class="opt" data-c="${o===w?1:0}">${o}</button>`).join('')}</div><div class="hint" id="h"></div></div>`;
+   document.querySelectorAll('#o .opt').forEach(o=>o.onclick=()=>{if(o.dataset.c==='1'){o.classList.add('ok');if(!tried)first++;pos++;setTimeout(step,700)}
+    else{o.classList.add('bad');tried=true;$('#h').textContent='Noch nicht. Lies die Erklärung noch einmal genau.'}})};
+  step()}
+ function quizVerb(B){let answered=0,first=0;
+  B.innerHTML=`<div class="panel"><p class="task">Welches Verb passt? Sieh dir dazu das Bild an.</p>
+  <div class="vwrap"><img src="img/walther.jpg" alt="Walther von Klingen beim Turnier" class="vimg"><div>${VERB.map((v,i)=>`<div class="q" data-i="${i}"><div>${i+1}. ${v[0].replace('___','<span class="gap">…</span>')}</div><div class="opts">${shuffle(v[1].map((o,j)=>[o,j===0])).map(([o,c])=>`<button class="opt" data-c="${c?1:0}">${o}</button>`).join('')}</div></div>`).join('')}</div></div><div class="msg" id="msg"></div></div>`;
+  document.querySelectorAll('#wbody .q').forEach(q=>{let t=false;q.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(q.dataset.solved)return;
+   if(o.dataset.c==='1'){o.classList.add('ok');q.dataset.solved=1;answered++;if(!t)first++;
+     const v=VERB[+q.dataset.i];const parts=v[1][0].split(' … ');const gaps=q.querySelectorAll('.gap');gaps.forEach((g,k)=>{g.textContent=parts[k]||parts[0];g.classList.add('ok')});
+     if(answered===VERB.length)finish($('#msg'),`${first} von ${VERB.length} beim ersten Versuch richtig.`)}
+   else{o.classList.add('bad');t=true}})})}
  draw();}
 
 /* ---------- Textwerkstatt ---------- */
