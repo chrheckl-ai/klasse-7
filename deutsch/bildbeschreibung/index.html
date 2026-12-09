@@ -341,7 +341,7 @@ function renderWalther(){let tab='bild';const state=LS.get('walther')||{};
   if(tab==='bild')renderLabel('walther',{el:B,onDone:m=>finish(m,'Alle Begriffe am Bild stimmen.')});
   if(tab==='wort')quizWort(B);
   if(tab==='verb')quizVerb(B);}
- function felloBox(){return FELLO_WALTHER?`<div class="fello"><div><b>Erst später dran:</b> Deine Bildbeschreibung schreibst du zuerst auf Papier. Danach gibst du sie hier in FelloFish ein, bekommst Feedback und überarbeitest sie. Wann es so weit ist, erfährst du im Unterricht.</div><a class="btn" href="${FELLO_WALTHER}" target="_blank" rel="noopener">Zur FelloFish-Aufgabe ↗</a></div>`:''}
+ function felloBox(){return FELLO_WALTHER?`<div class="fello"><div>Sobald du deine Bildbeschreibung <b>im Heft fertig geschrieben</b> hast, geht es hier zur Überarbeitung mit FelloFish.</div><a class="btn" href="${FELLO_WALTHER}" target="_blank" rel="noopener">Zur FelloFish-Aufgabe ↗</a></div>`:''}
  function finish(m,t){state[tab]=1;LS.set('walther',state);const all=Object.keys(TABS).every(k=>state[k]);if(all)markDone('walther');
   const nextK=Object.keys(TABS).find(k=>!state[k]);
   m.className='msg ok';m.innerHTML=`Geschafft! ${t} ${all?`Du hast das Bonus-Siegel ⚔️ verdient. Jetzt kennst du die neuen Wörter für deine Bildbeschreibung.`:`<button class="btn" style="margin-left:8px" id="nx">Nächster Teil</button>`}`;
